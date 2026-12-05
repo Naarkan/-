@@ -1,0 +1,6 @@
+{
+  "name": "GreenLeaf International",
+  "description": "Official multilingual corporate portal, eco-product catalog, 12-level marketing plan, academy, and partner registration platform for GreenLeaf. Project by Naarkan Nazarova.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
