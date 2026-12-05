@@ -1,7 +1,8 @@
 import React from 'react';
 import { MessageCircle, Minus, Plus, Trash2, X } from 'lucide-react';
 import { TranslationDict } from '../data/translations';
-import { ProductItem } from '../types/cms';
+import { LanguageCode, ProductItem } from '../types/cms';
+import { formatSom, getProductPriceSom } from '../utils/currency';
 import { ResilientImage } from './ResilientImage';
 
 export interface BagEntry {
@@ -17,6 +18,7 @@ interface BagDrawerProps {
   onRemove: (productId: string) => void;
   whatsappNumber: string;
   t: TranslationDict;
+  language?: LanguageCode;
 }
 
 export const BagDrawer: React.FC<BagDrawerProps> = ({
@@ -27,22 +29,26 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
   onRemove,
   whatsappNumber,
   t,
+  language,
 }) => {
   if (!open) return null;
 
-  const totalUsd = items.reduce((sum, entry) => sum + entry.product.priceUsd * entry.quantity, 0);
+  const totalSom = items.reduce(
+    (sum, entry) => sum + getProductPriceSom(entry.product) * entry.quantity,
+    0
+  );
   const totalPv = items.reduce((sum, entry) => sum + entry.product.pv * entry.quantity, 0);
 
   const cleanWhatsapp = whatsappNumber.replace(/[^\d]/g, '');
   const orderText = items
     .map(
       (entry) =>
-        `- ${entry.product.name} x${entry.quantity} ($${(entry.product.priceUsd * entry.quantity).toFixed(2)} / ${entry.product.pv * entry.quantity} PV)`
+        `- ${entry.product.name} x${entry.quantity} (${formatSom(getProductPriceSom(entry.product) * entry.quantity, language)} / ${entry.product.pv * entry.quantity} PV)`
     )
     .join('\n');
 
   const whatsappUrl = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(
-    `GreenLeaf Order Inquiry:\n${orderText}\n\nTotal: $${totalUsd.toFixed(2)} (${totalPv} PV)`
+    `GreenLeaf Order Inquiry:\n${orderText}\n\nTotal: ${formatSom(totalSom, language)} (${totalPv} PV)`
   )}`;
 
   return (
@@ -84,7 +90,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                       {entry.product.name}
                     </h3>
                     <div className="text-xs font-mono tabular-nums text-[#0F4C3A] mt-1">
-                      ${(entry.product.priceUsd * entry.quantity).toFixed(2)} ·{' '}
+                      {formatSom(getProductPriceSom(entry.product) * entry.quantity, language)} ·{' '}
                       {entry.product.pv * entry.quantity} PV
                     </div>
                   </div>
@@ -133,7 +139,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
               <span className="text-sm font-medium text-[#11221B]/75">{t.catalog.bagTotal}</span>
               <div className="text-right">
                 <div className="font-mono tabular-nums text-xl font-semibold text-[#0F4C3A]">
-                  ${totalUsd.toFixed(2)}
+                  {formatSom(totalSom, language)}
                 </div>
                 <div className="font-mono tabular-nums text-xs text-[#B8862D]">{totalPv} PV</div>
               </div>

@@ -13,6 +13,7 @@ import {
   TrainingLesson,
 } from '../types/cms';
 import { ResilientImage } from './ResilientImage';
+import { getProductPriceSom, USD_TO_KGS_RATE } from '../utils/currency';
 
 interface ContentStudioViewProps {
   cms: CmsData;
@@ -82,6 +83,7 @@ export const ContentStudioView: React.FC<ContentStudioViewProps> = ({
       brand: 'Sealuxe',
       category: 'sealuxe',
       priceUsd: 25,
+      priceKgs: 2200,
       pv: 16,
       unit: '100 мл',
       description: 'Описание нового продукта и его преимуществ.',
@@ -146,61 +148,63 @@ export const ContentStudioView: React.FC<ContentStudioViewProps> = ({
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#11221B]/10">
-        <div>
-          <h1
-            className="font-editorial font-semibold text-[#11221B]"
-            style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
-          >
-            {t.studio.title}
-          </h1>
-          <p className="text-sm text-[#11221B]/75 mt-1 max-w-2xl">{t.studio.subtitle}</p>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8 space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#11221B]/10">
+          <div>
+            <h1
+              className="font-editorial font-semibold text-[#11221B]"
+              style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
+            >
+              {t.studio.title}
+            </h1>
+            <p className="text-sm text-[#11221B]/75 mt-1 max-w-2xl">{t.studio.subtitle}</p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {savedNotice && (
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F4C3A]">
+                <Check className="w-4 h-4" />
+                {t.studio.saved}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={handleReset}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-medium text-[#11221B] bg-[#F2F4F0] hover:bg-[#E5E9E2] rounded-lg transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>{t.studio.resetDefaults}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleSave}
+              disabled={saving}
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold text-white bg-[#0F4C3A] hover:bg-[#0B3327] rounded-lg transition-colors"
+            >
+              <Save className="w-4 h-4" />
+              <span>{saving ? t.studio.saving : t.studio.saveAll}</span>
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          {savedNotice && (
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F4C3A]">
-              <Check className="w-4 h-4" />
-              {t.studio.saved}
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-medium text-[#11221B] bg-[#F2F4F0] hover:bg-[#E5E9E2] rounded-lg transition-colors"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>{t.studio.resetDefaults}</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleSave}
-            disabled={saving}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold text-white bg-[#0F4C3A] hover:bg-[#0B3327] rounded-lg transition-colors"
-          >
-            <Save className="w-4 h-4" />
-            <span>{saving ? t.studio.saving : t.studio.saveAll}</span>
-          </button>
+        {/* Studio Sub-tabs */}
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F2F4F0] rounded-lg border border-[#11221B]/10">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                activeTab === tab.id
+                  ? 'bg-white text-[#0F4C3A] shadow-sm'
+                  : 'text-[#11221B]/70 hover:text-[#11221B]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
-      </div>
-
-      {/* Studio Sub-tabs */}
-      <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F2F4F0] rounded-lg border border-[#11221B]/10">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setActiveTab(tab.id)}
-            className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-              activeTab === tab.id
-                ? 'bg-white text-[#0F4C3A] shadow-sm'
-                : 'text-[#11221B]/70 hover:text-[#11221B]'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
       </div>
 
       {/* Products Editor */}
@@ -320,16 +324,24 @@ export const ContentStudioView: React.FC<ContentStudioViewProps> = ({
                       <label className="block text-[11px] font-semibold text-[#11221B]/70 mb-1">{t.studio.fieldPriceUsd}</label>
                       <input
                         type="number"
-                        step="0.5"
-                        value={prod.priceUsd}
-                        onChange={(e) =>
+                        step="10"
+                        min="0"
+                        value={getProductPriceSom(prod)}
+                        onChange={(e) => {
+                          const somValue = Math.max(0, Number(e.target.value) || 0);
                           setDraft((prev) => ({
                             ...prev,
                             products: prev.products.map((p, i) =>
-                              i === idx ? { ...p, priceUsd: Number(e.target.value) } : p
+                              i === idx
+                                ? {
+                                    ...p,
+                                    priceKgs: somValue,
+                                    priceUsd: Number((somValue / USD_TO_KGS_RATE).toFixed(2)),
+                                  }
+                                : p
                             ),
-                          }))
-                        }
+                          }));
+                        }}
                         className="w-full px-3 py-2 text-sm font-mono bg-[#FAFAF7] border border-[#11221B]/15 rounded-lg"
                       />
                     </div>

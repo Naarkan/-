@@ -12,9 +12,9 @@ interface AutoBonusViewProps {
 
 export const AutoBonusView: React.FC<AutoBonusViewProps> = ({ corporate, t, onNavigate }) => {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       {/* Hero Showcase */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <section className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <div className="lg:col-span-5 flex flex-col justify-center">
           <h1
             className="font-editorial font-semibold text-[#11221B] leading-tight mb-4"
@@ -70,7 +70,7 @@ export const AutoBonusView: React.FC<AutoBonusViewProps> = ({ corporate, t, onNa
       </section>
 
       {/* Reward Tiers Table */}
-      <section>
+      <section className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8">
         <h2
           className="font-editorial font-semibold text-[#11221B] mb-6"
           style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)' }}

@@ -28,6 +28,7 @@ export interface ProductItem {
   brand: string;
   category: ProductCategory;
   priceUsd: number;
+  priceKgs?: number;
   pv: number;
   unit: string;
   description: string;

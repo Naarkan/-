@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url';
 import { localizeCmsData } from './src/data/cmsLocalization.ts';
 import { DEFAULT_CMS_DATA } from './src/data/defaultCms.ts';
 import type { CmsData, LanguageCode, PartnerApplication } from './src/types/cms.ts';
+import { formatSom, getProductPriceSom, usdToSom } from './src/utils/currency.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -59,6 +60,24 @@ function readCms(): CmsData {
         : lesson
     );
 
+    const legacyProductImages: Record<string, string> = {
+      'prod-carich-toothpaste': '/src/assets/images/product_carich_bamboo_1796309975362.jpg',
+      'prod-nilrich-wellness': '/src/assets/images/hero_greenleaf_eco_1796309974223.jpg',
+      'prod-kardli-kids': '/src/assets/images/product_carich_bamboo_1796309975362.jpg',
+      'prod-chaneri-parfum': '/src/assets/images/product_sealuxe_skincare_1796309973434.jpg',
+      'prod-marvisia-textile': '/src/assets/images/travel_suzhou_resort_1796309975510.jpg',
+      'prod-cabevin-jewelry': '/src/assets/images/product_sealuxe_skincare_1796309973434.jpg',
+    };
+    const defaultById = new Map(DEFAULT_CMS_DATA.products.map((p) => [p.id, p]));
+    const upgradedProducts = existingProducts.map((prod) => {
+      const legacyUrl = legacyProductImages[prod.id];
+      const replacement = defaultById.get(prod.id);
+      if (legacyUrl && replacement && prod.imageUrl === legacyUrl) {
+        return { ...prod, imageUrl: replacement.imageUrl };
+      }
+      return prod;
+    });
+
     return {
       ...DEFAULT_CMS_DATA,
       ...parsed,
@@ -76,7 +95,7 @@ function readCms(): CmsData {
             : row
         ),
       },
-      products: [...existingProducts, ...missingDefaultProducts],
+      products: [...upgradedProducts, ...missingDefaultProducts],
       lessons: nextLessons,
       qualifications: nextQualifications,
       marketingLevels: nextMarketingLevels,
@@ -124,7 +143,7 @@ function buildGreenleafSystemInstruction(cms: CmsData, language: LanguageCode): 
   const productsText = products
     .map(
       (p) =>
-        `- ${p.name} (${p.brand}, ${p.unit}): $${p.priceUsd} / ${p.pv} PV | ${p.inStock ? 'In stock' : 'On order'} | ${p.description} | Ingredients: ${p.ingredients} | Usage: ${p.usage}`
+        `- ${p.name} (${p.brand}, ${p.unit}): ${formatSom(getProductPriceSom(p), language)} / ${p.pv} PV | ${p.inStock ? 'In stock' : 'On order'} | ${p.description} | Ingredients: ${p.ingredients} | Usage: ${p.usage}`
     )
     .join('\n');
 
@@ -186,7 +205,7 @@ Key Brands (20+ portfolio): ${corporate.brandPortfolio.map((b) => `${b.brand} [$
 Official Footprint (${corporate.officialCountries.length} countries): ${corporate.officialCountries.join(', ')}
 
 === STARTER PACKAGE & MARKETING PLAN ===
-Starter Entry: $${corporate.starterPackage.entryPriceUsd} entry, $${corporate.starterPackage.voucherBonusUsd} gift voucher, ${corporate.starterPackage.productDiscountPercent}% product discount, ${corporate.starterPackage.cashbackPercent}% cashback.
+Starter Entry: ${formatSom(usdToSom(corporate.starterPackage.entryPriceUsd), language)} ($${corporate.starterPackage.entryPriceUsd}) entry, ${formatSom(usdToSom(corporate.starterPackage.voucherBonusUsd), language)} ($${corporate.starterPackage.voucherBonusUsd}) gift voucher, ${corporate.starterPackage.productDiscountPercent}% product discount, ${corporate.starterPackage.cashbackPercent}% cashback.
 Summary: ${corporate.starterPackage.summary}
 Highlights:
 ${corporate.marketingHighlights.map((h) => `- ${h}`).join('\n')}

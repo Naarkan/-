@@ -46,7 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#FAFAF7]/95 backdrop-blur-sm border-b border-[#11221B]/10">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#11221B]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single-element brand wordmark */}
           <button
@@ -102,7 +102,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       </header>
 
       {/* Secondary Utility Toolbar (Scrolls naturally, keeps header strictly 3-zone) */}
-      <div className="bg-[#F2F4F0] border-b border-[#11221B]/10">
+      <div className="bg-[#F1FAEC] border-b border-[#11221B]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-5">
             {secondaryNav.map((item) => {

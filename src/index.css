@@ -5,8 +5,8 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-ivory: #FAFAF7;
-  --color-alabaster: #F2F4F0;
+  --color-ivory: #3FB524;
+  --color-alabaster: #F1FAEC;
   --color-forest: #0F4C3A;
   --color-forest-deep: #0B3327;
   --color-forest-ink: #11221B;
@@ -18,7 +18,7 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    background-color: #FAFAF7;
+    background-color: #3FB524;
     color: #11221B;
   }
 

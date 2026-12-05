@@ -86,7 +86,7 @@ export const RegisterView: React.FC<RegisterViewProps> = ({
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Info Column */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8 space-y-6">
           <h1
             className="font-editorial font-semibold text-[#11221B] leading-tight"
             style={{ fontSize: 'clamp(2rem, 3.5vw, 2.85rem)', textWrap: 'balance' }}

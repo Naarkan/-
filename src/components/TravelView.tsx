@@ -20,8 +20,8 @@ export const TravelView: React.FC<TravelViewProps> = ({ promotions, t, onNavigat
   }, [promotions, filter]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="max-w-2xl">
           <h1
             className="font-editorial font-semibold text-[#11221B] leading-tight mb-3"

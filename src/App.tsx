@@ -184,7 +184,7 @@ export default function App() {
   const bagCount = bagItems.reduce((sum, entry) => sum + entry.quantity, 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF7] text-[#11221B]">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-[#55CA2E] via-[#3FB524] to-[#2E981B] text-[#11221B]">
       <Navbar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -200,6 +200,7 @@ export default function App() {
           <HomeView
             cms={localizedCms}
             t={t}
+            language={language}
             onNavigate={setActiveTab}
             onSelectProduct={(prod) => {
               setSelectedProduct(prod);
@@ -208,13 +209,16 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'marketing' && <MarketingView cms={localizedCms} t={t} />}
+        {activeTab === 'marketing' && (
+          <MarketingView cms={localizedCms} t={t} language={language} />
+        )}
 
         {activeTab === 'catalog' && (
           <CatalogView
             products={localizedCms.products}
             corporate={localizedCms.corporate}
             t={t}
+            language={language}
             selectedProduct={localizedSelectedProduct}
             onSelectProduct={setSelectedProduct}
             onAddToBag={handleAddToBag}
@@ -353,6 +357,7 @@ export default function App() {
         onRemove={handleRemoveBagItem}
         whatsappNumber={localizedCms.contacts.whatsappNumber}
         t={t}
+        language={language}
       />
 
       <ChatbotWidget t={t} language={language} hidden={bagOpen} />

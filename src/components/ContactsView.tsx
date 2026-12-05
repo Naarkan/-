@@ -31,15 +31,17 @@ export const ContactsView: React.FC<ContactsViewProps> = ({ contacts, serviceCen
   const cleanWhatsapp = contacts.whatsappNumber.replace(/[^\d]/g, '');
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
-      <div className="max-w-3xl">
-        <h1
-          className="font-editorial font-semibold text-[#11221B] leading-tight mb-3"
-          style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', textWrap: 'balance' }}
-        >
-          {t.contacts.title}
-        </h1>
-        <p className="text-base text-[#11221B]/75 leading-relaxed">{t.contacts.subtitle}</p>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8">
+        <div className="max-w-3xl">
+          <h1
+            className="font-editorial font-semibold text-[#11221B] leading-tight mb-3"
+            style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', textWrap: 'balance' }}
+          >
+            {t.contacts.title}
+          </h1>
+          <p className="text-base text-[#11221B]/75 leading-relaxed">{t.contacts.subtitle}</p>
+        </div>
       </div>
 
       {/* Direct Contact Cards */}
@@ -92,7 +94,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({ contacts, serviceCen
       </section>
 
       {/* Regional Service Centers */}
-      <section className="space-y-6">
+      <section className="bg-[#F1FAEC] border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <h2
             className="font-editorial font-semibold text-[#11221B]"

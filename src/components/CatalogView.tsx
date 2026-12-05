@@ -1,13 +1,15 @@
 import React, { useMemo, useState } from 'react';
 import { Plus, Search, ShoppingBag, X } from 'lucide-react';
 import { TranslationDict } from '../data/translations';
-import { CorporateProfile, ProductCategory, ProductItem } from '../types/cms';
+import { CorporateProfile, LanguageCode, ProductCategory, ProductItem } from '../types/cms';
+import { formatSom, getProductPriceSom } from '../utils/currency';
 import { ResilientImage } from './ResilientImage';
 
 interface CatalogViewProps {
   products: ProductItem[];
   corporate: CorporateProfile;
   t: TranslationDict;
+  language?: LanguageCode;
   selectedProduct: ProductItem | null;
   onSelectProduct: (product: ProductItem | null) => void;
   onAddToBag: (product: ProductItem) => void;
@@ -29,6 +31,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   products,
   corporate,
   t,
+  language,
   selectedProduct,
   onSelectProduct,
   onAddToBag,
@@ -52,8 +55,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   }, [products, category, search]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      {/* Header */}
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8">
+        {/* Header */}
       <div className="max-w-3xl mb-8">
         <h1
           className="font-editorial font-semibold text-[#11221B] leading-tight mb-3"
@@ -133,6 +137,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           />
         </div>
       </div>
+      </div>
 
       {/* Product Grid */}
       {filteredProducts.length === 0 ? (
@@ -149,13 +154,16 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               <div>
                 <div
                   onClick={() => onSelectProduct(product)}
-                  className="aspect-[4/3] bg-[#F2F4F0] overflow-hidden cursor-pointer"
+                  className="relative aspect-[4/3] bg-[#F2F4F0] overflow-hidden cursor-pointer"
                 >
                   <ResilientImage
                     src={product.imageUrl}
                     alt={product.name}
                     className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300"
                   />
+                  <div className="absolute bottom-3 right-3 bg-[#0F4C3A]/95 text-white px-2.5 py-1 rounded-lg shadow-sm border border-[#D4A853]/40 font-mono tabular-nums text-xs font-semibold">
+                    {formatSom(getProductPriceSom(product), language)}
+                  </div>
                 </div>
                 <div className="p-5">
                   <div className="flex items-center gap-2 text-xs text-[#11221B]/60 mb-2">
@@ -178,7 +186,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               <div className="px-5 pb-5 pt-3 border-t border-[#11221B]/10 flex items-center justify-between gap-3">
                 <div>
                   <div className="font-mono tabular-nums text-lg font-semibold text-[#0F4C3A]">
-                    ${product.priceUsd.toFixed(2)}
+                    {formatSom(getProductPriceSom(product), language)}
                   </div>
                   <div className="font-mono tabular-nums text-xs text-[#B8862D]">
                     {product.pv} PV
@@ -271,7 +279,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               <div className="mt-6 pt-5 border-t border-[#11221B]/10 flex items-center justify-between gap-4">
                 <div>
                   <div className="font-mono tabular-nums text-2xl font-semibold text-[#0F4C3A]">
-                    ${selectedProduct.priceUsd.toFixed(2)}
+                    {formatSom(getProductPriceSom(selectedProduct), language)}
                   </div>
                   <div className="text-xs text-[#11221B]/60">
                     {selectedProduct.inStock ? t.catalog.inStock : t.catalog.outOfStock}

@@ -37,58 +37,60 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
     lessons.length > 0 ? Math.round((completedIds.length / lessons.length) * 100) : 0;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="max-w-2xl">
-          <h1
-            className="font-editorial font-semibold text-[#11221B] leading-tight mb-3"
-            style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', textWrap: 'balance' }}
-          >
-            {t.academy.title}
-          </h1>
-          <p className="text-base text-[#11221B]/75 leading-relaxed">{t.academy.subtitle}</p>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8 space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <h1
+              className="font-editorial font-semibold text-[#11221B] leading-tight mb-3"
+              style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', textWrap: 'balance' }}
+            >
+              {t.academy.title}
+            </h1>
+            <p className="text-base text-[#11221B]/75 leading-relaxed">{t.academy.subtitle}</p>
+          </div>
+
+          {/* Learning Progress */}
+          <div className="bg-[#F1FAEC] border border-[#11221B]/10 rounded-xl px-5 py-4 min-w-[240px]">
+            <div className="flex items-center justify-between text-xs text-[#11221B]/70 mb-2">
+              <span>{t.academy.progressLabel}</span>
+              <span className="font-mono tabular-nums font-semibold text-[#0F4C3A]">
+                {completedIds.length}/{lessons.length} ({completionPct}%)
+              </span>
+            </div>
+            <div className="h-2 bg-white rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#0F4C3A] transition-all duration-300"
+                style={{ width: `${completionPct}%` }}
+              />
+            </div>
+          </div>
         </div>
 
-        {/* Learning Progress */}
-        <div className="bg-white border border-[#11221B]/10 rounded-xl px-5 py-4 min-w-[240px]">
-          <div className="flex items-center justify-between text-xs text-[#11221B]/70 mb-2">
-            <span>{t.academy.progressLabel}</span>
-            <span className="font-mono tabular-nums font-semibold text-[#0F4C3A]">
-              {completedIds.length}/{lessons.length} ({completionPct}%)
-            </span>
-          </div>
-          <div className="h-2 bg-[#F2F4F0] rounded-full overflow-hidden">
-            <div
-              className="h-full bg-[#0F4C3A] transition-all duration-300"
-              style={{ width: `${completionPct}%` }}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Topic Filter Tabs */}
-      <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F2F4F0] rounded-lg border border-[#11221B]/10 w-fit">
-        <button
-          type="button"
-          onClick={() => setTopic('all')}
-          className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-            topic === 'all' ? 'bg-white text-[#0F4C3A] shadow-sm' : 'text-[#11221B]/70 hover:text-[#11221B]'
-          }`}
-        >
-          {t.academy.allTopics}
-        </button>
-        {(['marketing', 'product', 'sales', 'psychology', 'leadership'] as LessonTopic[]).map((key) => (
+        {/* Topic Filter Tabs */}
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F2F4F0] rounded-lg border border-[#11221B]/10 w-fit">
           <button
-            key={key}
             type="button"
-            onClick={() => setTopic(key)}
+            onClick={() => setTopic('all')}
             className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-              topic === key ? 'bg-white text-[#0F4C3A] shadow-sm' : 'text-[#11221B]/70 hover:text-[#11221B]'
+              topic === 'all' ? 'bg-white text-[#0F4C3A] shadow-sm' : 'text-[#11221B]/70 hover:text-[#11221B]'
             }`}
           >
-            {topicLabels[key]}
+            {t.academy.allTopics}
           </button>
-        ))}
+          {(['marketing', 'product', 'sales', 'psychology', 'leadership'] as LessonTopic[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setTopic(key)}
+              className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                topic === key ? 'bg-white text-[#0F4C3A] shadow-sm' : 'text-[#11221B]/70 hover:text-[#11221B]'
+              }`}
+            >
+              {topicLabels[key]}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Lessons Grid */}

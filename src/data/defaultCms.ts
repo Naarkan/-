@@ -162,6 +162,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
       brand: 'Sealuxe (Швейцария)',
       category: 'sealuxe',
       priceUsd: 48,
+      priceKgs: 4180,
       pv: 32,
       unit: '30 мл + 50 мл',
       description:
@@ -179,6 +180,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
       brand: 'Sealuxe (Швейцария)',
       category: 'sealuxe',
       priceUsd: 16,
+      priceKgs: 1390,
       pv: 11,
       unit: '100 г',
       description:
@@ -196,6 +198,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
       brand: 'Carich (Япония)',
       category: 'carich',
       priceUsd: 18,
+      priceKgs: 1570,
       pv: 12,
       unit: 'Набор (салфетки + паста + щётка)',
       description:
@@ -213,6 +216,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
       brand: 'Carich (Япония)',
       category: 'carich',
       priceUsd: 6,
+      priceKgs: 520,
       pv: 4,
       unit: '120 г',
       description:
@@ -221,7 +225,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
         'Сорбитол, гидратированный кремнезём, экстракт зелёного чая Camellia Sinensis, ментол, экстракт жимолости.',
       usage:
         'Нанесите полоску пасты размером с горошину на мягкую щётку и очищайте зубы утром и перед сном.',
-      imageUrl: '/src/assets/images/product_carich_bamboo_1796309975362.jpg',
+      imageUrl: '/src/assets/images/product_carich_toothpaste_1796481610076.jpg',
       inStock: true,
     },
     {
@@ -230,6 +234,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
       brand: 'iLife (Китай)',
       category: 'ilife',
       priceUsd: 22,
+      priceKgs: 1910,
       pv: 15,
       unit: '1000 мл + 500 мл',
       description:
@@ -247,6 +252,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
       brand: 'iLife (Китай)',
       category: 'ilife',
       priceUsd: 14,
+      priceKgs: 1220,
       pv: 9,
       unit: '30 капсул',
       description:
@@ -264,6 +270,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
       brand: 'Nilrich (Германия)',
       category: 'nilrich',
       priceUsd: 34,
+      priceKgs: 2960,
       pv: 22,
       unit: '60 капсул / саше',
       description:
@@ -272,7 +279,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
         'Природная спирулина, экстракты проростков, витаминно-минеральный комплекс, пищевые волокна.',
       usage:
         'Принимайте по 1–2 порции в день во время приёма пищи, запивая чистой водой.',
-      imageUrl: '/src/assets/images/hero_greenleaf_eco_1796309974223.jpg',
+      imageUrl: '/src/assets/images/product_nilrich_wellness_1796481611311.jpg',
       inStock: true,
     },
     {
@@ -281,6 +288,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
       brand: 'Kardli (Япония)',
       category: 'kardli',
       priceUsd: 24,
+      priceKgs: 2090,
       pv: 16,
       unit: 'Семейный набор',
       description:
@@ -289,7 +297,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
         'Органическое бамбуковое и хлопковое волокно, мягкие растительные экстракты без красителей и отдушек.',
       usage:
         'Подходит для ежедневного детского ухода и чувствительной кожи.',
-      imageUrl: '/src/assets/images/product_carich_bamboo_1796309975362.jpg',
+      imageUrl: '/src/assets/images/product_kardli_kids_1796481611025.jpg',
       inStock: true,
     },
     {
@@ -298,6 +306,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
       brand: 'Chaneri (Франция)',
       category: 'chaneri',
       priceUsd: 55,
+      priceKgs: 4790,
       pv: 36,
       unit: '50 мл Eau de Parfum',
       description:
@@ -306,7 +315,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
         'Натуральные цветочные и древесные эссенции Грасса, бергамот, белый кедр, мускусные ноты.',
       usage:
         'Наносите на точки пульса (запястья, шея) с расстояния 15–20 см.',
-      imageUrl: '/src/assets/images/product_sealuxe_skincare_1796309973434.jpg',
+      imageUrl: '/src/assets/images/product_chaneri_parfum_1796481613347.jpg',
       inStock: true,
     },
     {
@@ -315,6 +324,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
       brand: 'Marvisia (Италия)',
       category: 'marvisia',
       priceUsd: 38,
+      priceKgs: 3310,
       pv: 24,
       unit: 'Индивидуальная серия',
       description:
@@ -323,7 +333,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
         'Дышащие натуральные ткани с модалом и хлопком, поликарбонатные линзы с антибликовым фильтром.',
       usage:
         'Используйте очки при работе за экранами и в повседневной жизни; деликатная стирка для текстиля при 30°C.',
-      imageUrl: '/src/assets/images/travel_suzhou_resort_1796309975510.jpg',
+      imageUrl: '/src/assets/images/product_marvisia_textile_1796481611228.jpg',
       inStock: true,
     },
     {
@@ -332,6 +342,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
       brand: 'Cabevin (Франция)',
       category: 'cabevin',
       priceUsd: 64,
+      priceKgs: 5570,
       pv: 42,
       unit: 'Подарочный футляр',
       description:
@@ -340,7 +351,7 @@ export const DEFAULT_CMS_DATA: CmsData = {
         'Ювелирный гипоаллергенный сплав, гальваническое покрытие благородных тонов, огранённые кристаллы.',
       usage:
         'Храните в индивидуальном бархатном футляре, избегайте контакта с агрессивными моющими средствами.',
-      imageUrl: '/src/assets/images/product_sealuxe_skincare_1796309973434.jpg',
+      imageUrl: '/src/assets/images/product_cabevin_jewelry_1796481613000.jpg',
       inStock: true,
     },
   ],

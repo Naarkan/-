@@ -1,18 +1,20 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, Award, Building2, Car, ExternalLink, Globe2, GraduationCap, Plane, Search, Share2, ShieldCheck, TrendingUp } from 'lucide-react';
 import { TranslationDict } from '../data/translations';
-import { CmsData, NavTab, ProductItem } from '../types/cms';
+import { CmsData, LanguageCode, NavTab, ProductItem } from '../types/cms';
+import { formatSom, getProductPriceSom } from '../utils/currency';
 import { toYouTubeEmbedUrl, toYouTubeWatchUrl } from '../utils/youtube';
 import { ResilientImage } from './ResilientImage';
 
 interface HomeViewProps {
   cms: CmsData;
   t: TranslationDict;
+  language?: LanguageCode;
   onNavigate: (tab: NavTab) => void;
   onSelectProduct: (product: ProductItem) => void;
 }
 
-export const HomeView: React.FC<HomeViewProps> = ({ cms, t, onNavigate, onSelectProduct }) => {
+export const HomeView: React.FC<HomeViewProps> = ({ cms, t, language, onNavigate, onSelectProduct }) => {
   const { corporate, products, news } = cms;
   const featuredProducts = products.slice(0, 3);
   const [countryQuery, setCountryQuery] = useState('');
@@ -66,8 +68,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ cms, t, onNavigate, onSelect
   return (
     <div>
       {/* Hero Split */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 lg:pt-12 lg:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-8 lg:pt-10 lg:pb-10">
+        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-white/80 shadow-md">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center py-2">
             <p className="text-xs font-medium tracking-wide text-[#B8862D] mb-4">
               {t.hero.kicker}
@@ -101,22 +104,22 @@ export const HomeView: React.FC<HomeViewProps> = ({ cms, t, onNavigate, onSelect
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative h-full min-h-[300px] lg:min-h-[460px] rounded-2xl overflow-hidden border border-[#11221B]/10">
-              <ResilientImage
-                src="/src/assets/images/hero_greenleaf_eco_1796309974223.jpg"
-                alt="GreenLeaf Suzhou Eco-Biotech Campus"
-                className="w-full h-full lg:h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-6 sm:p-8">
-                <div className="text-white">
-                  <p className="text-xs text-[#D4A853] font-medium mb-1">
-                    {corporate.officialName}
-                  </p>
-                  <p className="text-sm sm:text-base font-medium text-white/95 max-w-md">
-                    {corporate.tenet}
-                  </p>
-                </div>
+          <div className="lg:col-span-6 flex items-center">
+            <div className="w-full rounded-2xl overflow-hidden border border-[#11221B]/10 bg-white">
+              <div className="aspect-video w-full bg-white overflow-hidden">
+                <ResilientImage
+                  src="/assets/aistudio/_____________da18f08c.jpeg"
+                  alt="Greenleaf Family — Born for Beauty"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="bg-[#14281D] text-white px-6 py-4 sm:px-7 sm:py-5 border-t border-[#11221B]/10">
+                <p className="text-xs text-[#D4A853] font-medium mb-1">
+                  {corporate.officialName}
+                </p>
+                <p className="text-sm sm:text-base font-medium text-white/95">
+                  {corporate.tenet}
+                </p>
               </div>
             </div>
           </div>
@@ -149,11 +152,12 @@ export const HomeView: React.FC<HomeViewProps> = ({ cms, t, onNavigate, onSelect
             <div className="text-xs sm:text-sm text-[#11221B]/70 mt-1">{t.hero.statLicense}</div>
           </div>
         </div>
+        </div>
       </section>
 
       {/* Corporate Mission, History & R&D */}
-      <section className="bg-[#14281D] text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div className="bg-[#14281D] text-white rounded-3xl py-12 px-6 sm:px-10 shadow-md">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5">
               <p className="text-xs font-medium tracking-wide text-[#D4A853] mb-3">
@@ -245,8 +249,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ cms, t, onNavigate, onSelect
 
       {/* Corporate Video Presentation */}
       {corporate.featuredVideoUrl && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-          <div className="bg-white border border-[#11221B]/10 rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+          <div className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 space-y-4">
               <p className="text-xs font-medium text-[#B8862D]">
                 {t.home.videoKicker}
@@ -299,8 +303,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ cms, t, onNavigate, onSelect
       )}
 
       {/* Official Coverage: 42 Countries */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-        <div className="bg-white border border-[#11221B]/10 rounded-2xl p-6 sm:p-10">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <div className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -360,25 +364,26 @@ export const HomeView: React.FC<HomeViewProps> = ({ cms, t, onNavigate, onSelect
       </section>
 
       {/* 6 Countries & GreenLeaf Family Brand Portfolio */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-        <div className="mb-8">
-          <p className="text-xs font-medium text-[#B8862D] mb-2">
-            {t.home.familyKicker}
-          </p>
-          <h2
-            className="font-editorial font-semibold text-[#11221B] leading-tight"
-            style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', textWrap: 'balance' }}
-          >
-            {t.home.familyTitle}
-          </h2>
-          <p className="text-sm sm:text-base text-[#11221B]/75 mt-2 max-w-3xl">
-            {t.home.familySubtitle}
-          </p>
-        </div>
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <div className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-10">
+          <div className="mb-8">
+            <p className="text-xs font-medium text-[#B8862D] mb-2">
+              {t.home.familyKicker}
+            </p>
+            <h2
+              className="font-editorial font-semibold text-[#11221B] leading-tight"
+              style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', textWrap: 'balance' }}
+            >
+              {t.home.familyTitle}
+            </h2>
+            <p className="text-sm sm:text-base text-[#11221B]/75 mt-2 max-w-3xl">
+              {t.home.familySubtitle}
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
-          {corporate.countryProductLines.map((line, idx) => (
-            <div key={line.country} className="p-5 bg-white border border-[#11221B]/10 rounded-xl">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+            {corporate.countryProductLines.map((line, idx) => (
+              <div key={line.country} className="p-5 bg-[#F3FAF0] border border-[#11221B]/10 rounded-xl">
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="text-base font-semibold text-[#0F4C3A]">{line.country}</span>
                 <span className="font-mono tabular-nums text-xs text-[#B8862D]">0{idx + 1}</span>
@@ -406,12 +411,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ cms, t, onNavigate, onSelect
               <p className="text-xs sm:text-sm text-[#11221B]/85 leading-snug">{b.focus}</p>
             </button>
           ))}
+          </div>
         </div>
       </section>
 
       {/* Featured Products */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <h2
               className="font-editorial font-semibold text-[#11221B] leading-tight"
@@ -443,12 +450,15 @@ export const HomeView: React.FC<HomeViewProps> = ({ cms, t, onNavigate, onSelect
               onClick={() => onSelectProduct(product)}
               className="group cursor-pointer bg-white border border-[#11221B]/10 rounded-xl overflow-hidden transition-transform duration-200 hover:-translate-y-0.5 flex flex-col"
             >
-              <div className="aspect-[4/3] bg-[#F2F4F0] overflow-hidden">
+              <div className="relative aspect-[4/3] bg-[#F2F4F0] overflow-hidden">
                 <ResilientImage
                   src={product.imageUrl}
                   alt={product.name}
                   className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                 />
+                <div className="absolute bottom-3 right-3 bg-[#0F4C3A]/95 text-white px-2.5 py-1 rounded-lg shadow-sm border border-[#D4A853]/40 font-mono tabular-nums text-xs font-semibold">
+                  {formatSom(getProductPriceSom(product), language)}
+                </div>
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
@@ -466,7 +476,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ cms, t, onNavigate, onSelect
                 </div>
                 <div className="mt-4 pt-4 border-t border-[#11221B]/10 flex items-center justify-between">
                   <span className="font-mono tabular-nums text-lg font-semibold text-[#0F4C3A]">
-                    ${product.priceUsd.toFixed(2)}
+                    {formatSom(getProductPriceSom(product), language)}
                   </span>
                   <span className="text-xs font-medium text-[#B8862D] group-hover:underline">
                     {t.catalog.detailsBtn}
@@ -475,12 +485,13 @@ export const HomeView: React.FC<HomeViewProps> = ({ cms, t, onNavigate, onSelect
               </div>
             </article>
           ))}
+          </div>
         </div>
       </section>
 
       {/* Ecosystem Directory + Latest News */}
-      <section className="bg-[#F2F4F0] border-t border-[#11221B]/10 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+        <div className="bg-[#F1FAEC] border border-white/80 shadow-sm rounded-3xl p-6 sm:p-10 space-y-14">
           <div>
             <h2
               className="font-editorial font-semibold text-[#11221B] mb-8"

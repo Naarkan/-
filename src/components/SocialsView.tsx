@@ -31,15 +31,17 @@ export const SocialsView: React.FC<SocialsViewProps> = ({ socials, t }) => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-      <div className="max-w-3xl">
-        <h1
-          className="font-editorial font-semibold text-[#11221B] leading-tight mb-3"
-          style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', textWrap: 'balance' }}
-        >
-          {t.socials.title}
-        </h1>
-        <p className="text-base text-[#11221B]/75 leading-relaxed">{t.socials.subtitle}</p>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8">
+        <div className="max-w-3xl">
+          <h1
+            className="font-editorial font-semibold text-[#11221B] leading-tight mb-3"
+            style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', textWrap: 'balance' }}
+          >
+            {t.socials.title}
+          </h1>
+          <p className="text-base text-[#11221B]/75 leading-relaxed">{t.socials.subtitle}</p>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

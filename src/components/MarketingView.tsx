@@ -1,14 +1,16 @@
 import React, { useMemo, useState } from 'react';
 import { Calculator, Layers, Repeat, Users } from 'lucide-react';
 import { TranslationDict } from '../data/translations';
-import { CmsData } from '../types/cms';
+import { CmsData, LanguageCode } from '../types/cms';
+import { formatSom, usdToSom } from '../utils/currency';
 
 interface MarketingViewProps {
   cms: CmsData;
   t: TranslationDict;
+  language?: LanguageCode;
 }
 
-export const MarketingView: React.FC<MarketingViewProps> = ({ cms, t }) => {
+export const MarketingView: React.FC<MarketingViewProps> = ({ cms, t, language }) => {
   const [incomeFilter, setIncomeFilter] = useState<'all' | 'active' | 'passive' | 'hybrid'>('all');
   const [personalPv, setPersonalPv] = useState<number>(60);
   const [minorBranchPv, setMinorBranchPv] = useState<number>(3200);
@@ -36,20 +38,22 @@ export const MarketingView: React.FC<MarketingViewProps> = ({ cms, t }) => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
       {/* Header */}
-      <div className="max-w-3xl">
-        <h1
-          className="font-editorial font-semibold text-[#11221B] leading-tight mb-4"
-          style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', textWrap: 'balance' }}
-        >
-          {t.marketing.title}
-        </h1>
-        <p className="text-base sm:text-lg text-[#11221B]/75 leading-relaxed">
-          {t.marketing.subtitle}
-        </p>
+      <div className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8">
+        <div className="max-w-3xl">
+          <h1
+            className="font-editorial font-semibold text-[#11221B] leading-tight mb-4"
+            style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', textWrap: 'balance' }}
+          >
+            {t.marketing.title}
+          </h1>
+          <p className="text-base sm:text-lg text-[#11221B]/75 leading-relaxed">
+            {t.marketing.subtitle}
+          </p>
+        </div>
       </div>
 
       {/* 3 Pillars */}
-      <section>
+      <section className="bg-[#F1FAEC] border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8">
         <h2 className="text-lg font-semibold text-[#11221B] mb-5">{t.marketing.pillarsTitle}</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="p-6 bg-white border border-[#11221B]/10 rounded-xl">
@@ -84,7 +88,7 @@ export const MarketingView: React.FC<MarketingViewProps> = ({ cms, t }) => {
               {t.marketing.starterKicker}
             </p>
             <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#11221B] leading-snug mb-3">
-              {t.marketing.starterEntryLabel} ${cms.corporate.starterPackage.entryPriceUsd} · {t.marketing.starterVoucherLabel} ${cms.corporate.starterPackage.voucherBonusUsd.toLocaleString('en-US')}
+              {t.marketing.starterEntryLabel} {formatSom(usdToSom(cms.corporate.starterPackage.entryPriceUsd), language)} · {t.marketing.starterVoucherLabel} {formatSom(usdToSom(cms.corporate.starterPackage.voucherBonusUsd), language)}
             </h2>
             <p className="text-sm text-[#11221B]/80 leading-relaxed">
               {cms.corporate.starterPackage.summary}
@@ -198,14 +202,14 @@ export const MarketingView: React.FC<MarketingViewProps> = ({ cms, t }) => {
           <div className="lg:col-span-5 bg-white/5 border border-white/15 rounded-xl p-6 space-y-5">
             <div>
               <div className="text-xs text-white/70 mb-1">{t.marketing.calcEstimatedIncome}</div>
-              <div className="font-mono tabular-nums text-4xl font-semibold text-[#D4A853]">
-                ${estimatedMonthlyUsd.toLocaleString('en-US', { maximumFractionDigits: 0 })}
+              <div className="font-mono tabular-nums text-3xl sm:text-4xl font-semibold text-[#D4A853]">
+                {formatSom(usdToSom(estimatedMonthlyUsd), language)}
               </div>
             </div>
             <div className="pt-4 border-t border-white/10">
               <div className="text-xs text-white/70 mb-1">{t.marketing.calcEstimatedAnnual}</div>
               <div className="font-mono tabular-nums text-2xl font-semibold text-white">
-                ${(estimatedMonthlyUsd * 12).toLocaleString('en-US', { maximumFractionDigits: 0 })}
+                {formatSom(usdToSom(estimatedMonthlyUsd * 12), language)}
               </div>
             </div>
             <p className="text-xs text-white/65 leading-relaxed pt-2 border-t border-white/10">
@@ -216,7 +220,7 @@ export const MarketingView: React.FC<MarketingViewProps> = ({ cms, t }) => {
       </section>
 
       {/* 12 Levels Table */}
-      <section>
+      <section className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <h2
             className="font-editorial font-semibold text-[#11221B]"
@@ -278,7 +282,7 @@ export const MarketingView: React.FC<MarketingViewProps> = ({ cms, t }) => {
       </section>
 
       {/* Qualifications */}
-      <section>
+      <section className="bg-[#F1FAEC] border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8">
         <h2
           className="font-editorial font-semibold text-[#11221B] mb-6"
           style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)' }}
