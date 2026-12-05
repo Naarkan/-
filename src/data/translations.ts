@@ -312,7 +312,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       bag: 'Корзина',
     },
     hero: {
-      kicker: 'Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
+      kicker: 'БИЗНЕС ПОД КЛЮЧ · Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
       title: 'Экологичная продукция и международная платформа партнёрства GreenLeaf',
       subtitle:
         'Высокотехнологичное производство в Сучжоу, коллаборации с европейскими научными центрами Intercos и CRB, 12-уровневый маркетинг-план, автопрограмма и глобальные путешествия.',
@@ -341,7 +341,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       coverageKicker: 'Международный масштаб · Официальное присутствие',
       coverageTitle: 'Корпорация GreenLeaf официально работает в {count} странах мира',
       countrySearchPlaceholder: 'Поиск страны...',
-      familyKicker: 'GreenLeaf Family · Готовая модель бизнеса · Прямое производство без посредников',
+      familyKicker: 'GreenLeaf Family · БИЗНЕС ПОД КЛЮЧ · Прямое производство без посредников',
       familyTitle: 'Продукция 6 стран мира и более 20 брендов',
       familySubtitle:
         'Товары премиального качества по цене производителя в экологичной биоразлагаемой упаковке.',
@@ -373,7 +373,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       hybridModel: 'Накопительный бинар',
       hybridModelDesc:
         'Бинар + Классика, комбинированный, паутинный маркетинг-план. Товарооборот в ветках не сгорает и накапливается, позволяя расти без обнулений.',
-      starterKicker: 'Старт бизнеса · Окупаемость и ваучерная программа',
+      starterKicker: 'БИЗНЕС ПОД КЛЮЧ · Старт бизнеса · Окупаемость и ваучерная программа',
       starterEntryLabel: 'Вход',
       starterVoucherLabel: 'Ваучер',
       starterDiscountLabel: 'Скидка на продукцию по ваучеру',
@@ -619,7 +619,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       bag: 'Себет',
     },
     hero: {
-      kicker: 'Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
+      kicker: 'БИЗНЕС ПОД КЛЮЧ (Даяр бизнес) · Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
       title: 'Экологиялык продукция жана GreenLeaf эл аралык өнөктөштүк платформасы',
       subtitle:
         'Сучжоудагы жогорку технологиялык өндүрүш, Европалык Intercos жана CRB илимий борборлору менен кызматташуу, 12 деңгээлдүү маркетинг-план, автопрограмма жана дүйнөлүк саякаттар.',
@@ -648,7 +648,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       coverageKicker: 'Эл аралык масштаб · Расмий катышуу',
       coverageTitle: 'GreenLeaf корпорациясы расмий түрдө дүйнөнүн {count} өлкөсүндө иштейт',
       countrySearchPlaceholder: 'Өлкөнү издөө...',
-      familyKicker: 'GreenLeaf Family · Даяр бизнес модели · Ортомчусуз түз өндүрүш',
+      familyKicker: 'GreenLeaf Family · БИЗНЕС ПОД КЛЮЧ · Ортомчусуз түз өндүрүш',
       familyTitle: 'Дүйнөнүн 6 өлкөсүнүн продукциясы жана 20дан ашык бренд',
       familySubtitle:
         'Өндүрүүчүнүн баасындагы премиум сапаттагы товарлар экологиялык биоажыроочу таңгакта.',
@@ -680,7 +680,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       hybridModel: 'Топтолуучу бинар',
       hybridModelDesc:
         'Бинар + Классика, айкалышкан, жөргөмүш маркетинг-план. Бутактардагы товар жүгүртүү күйүп кетпейт жана нөлдөн баштабай өсүүгө мүмкүндүк берет.',
-      starterKicker: 'Бизнести баштоо · Акталгычтык жана ваучер программасы',
+      starterKicker: 'БИЗНЕС ПОД КЛЮЧ · Бизнести баштоо · Акталгычтык жана ваучер программасы',
       starterEntryLabel: 'Кирүү',
       starterVoucherLabel: 'Ваучер',
       starterDiscountLabel: 'Ваучер боюнча продукцияга арзандатуу',
@@ -926,7 +926,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       bag: 'Talep Listesi',
     },
     hero: {
-      kicker: 'Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
+      kicker: 'ANAHTAR TESLİM İŞ (БИЗНЕС ПОД КЛЮЧ) · Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
       title: 'Ekolojik Ürünler ve Küresel GreenLeaf İş Ortaklığı Platformu',
       subtitle:
         'Suzhou yüksek teknoloji üretimi, Intercos ve CRB Avrupa Ar-Ge iş birlikleri, 12 seviyeli pazarlama planı, oto bonus programı ve uluslararası liderlik seyahatleri.',
@@ -955,7 +955,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       coverageKicker: 'Küresel Ölçek · Resmî Faaliyet',
       coverageTitle: 'GreenLeaf Şirketi Resmî Olarak Dünyanın {count} Ülkesinde Faaliyet Göstermektedir',
       countrySearchPlaceholder: 'Ülke ara...',
-      familyKicker: 'GreenLeaf Family · Hazır İş Modeli · Aracısız Doğrudan Üretim',
+      familyKicker: 'GreenLeaf Family · Anahtar Teslim İş Modeli · Aracısız Doğrudan Üretim',
       familyTitle: '6 Ülkenin Ürünleri ve 20’den Fazla Marka',
       familySubtitle:
         'Biyolojik olarak parçalanabilen ekolojik ambalajda üretici fiyatıyla üstün kaliteli ürünler.',
@@ -987,7 +987,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       hybridModel: 'Birikimli İkili Sistem',
       hybridModelDesc:
         'Binary + Klasik hibrit ağ pazarlama planı. Kollardaki ciro silinmez ve birikerek sıfırlanmadan büyüme imkânı sunar.',
-      starterKicker: 'İş Başlangıcı · Geri Dönüş ve Kupon Programı',
+      starterKicker: 'Anahtar Teslim İş · İş Başlangıcı · Geri Dönüş ve Kupon Programı',
       starterEntryLabel: 'Giriş',
       starterVoucherLabel: 'Kupon',
       starterDiscountLabel: 'Kuponla ürünlerde indirim',
@@ -1233,7 +1233,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       bag: 'Buyurtma',
     },
     hero: {
-      kicker: 'Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
+      kicker: 'TAYYOR BIZNES (БИЗНЕС ПОД КЛЮЧ) · Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
       title: 'Ekologik mahsulotlar va xalqaro GreenLeaf hamkorlik platformasi',
       subtitle:
         "Suchjoudagi yuqori texnologiyali ishlab chiqarish, Yevropaning Intercos va CRB ilmiy markazlari bilan hamkorlik, 12 bosqichli marketing rejasi, avtodastur va xalqaro sayohatlar.",
@@ -1262,7 +1262,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       coverageKicker: 'Xalqaro miqyos · Rasmiy faoliyat',
       coverageTitle: 'GreenLeaf korporatsiyasi rasman dunyoning {count} mamlakatida faoliyat yuritadi',
       countrySearchPlaceholder: 'Mamlakatni izlash...',
-      familyKicker: "GreenLeaf Family · Tayyor biznes modeli · Vositachilarsiz to'g'ridan-to'g'ri ishlab chiqarish",
+      familyKicker: "GreenLeaf Family · Tayyor biznes (BIZNES POD KLYUCH) · Vositachilarsiz to'g'ridan-to'g'ri ishlab chiqarish",
       familyTitle: 'Dunyoning 6 mamlakati mahsulotlari va 20 dan ortiq brendlar',
       familySubtitle:
         'Ekologik biologik parchalanadigan qadoqda ishlab chiqaruvchi narxidagi premium sifatli mahsulotlar.',
@@ -1294,7 +1294,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       hybridModel: "Jamg'ariluvchi binar",
       hybridModelDesc:
         "Binar + Klassika, kombinatsiyalangan tarmoq marketing rejasi. Tarmoqlardagi aylanma kuyib ketmaydi va noldan boshlamasdan o'sish imkonini beradi.",
-      starterKicker: 'Biznesni boshlash · Oʻzini oqlash va vaucher dasturi',
+      starterKicker: 'Tayyor biznes · Biznesni boshlash · Oʻzini oqlash va vaucher dasturi',
       starterEntryLabel: 'Kirish',
       starterVoucherLabel: 'Vaucher',
       starterDiscountLabel: 'Vaucher boʻyicha mahsulotlarga chegirma',
@@ -1540,7 +1540,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       bag: 'Себет',
     },
     hero: {
-      kicker: 'Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
+      kicker: 'ДАЙЫН БИЗНЕС (БИЗНЕС ПОД КЛЮЧ) · Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
       title: 'Экологиялық өнімдер және GreenLeaf халықаралық серіктестік платформасы',
       subtitle:
         'Сучжоудағы жоғары технологиялық өндіріс, еуропалық Intercos және CRB ғылыми орталықтарымен серіктестік, 12 деңгейлі маркетинг-жоспар, автобағдарлама және әлемдік саяхаттар.',
@@ -1569,7 +1569,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       coverageKicker: 'Халықаралық ауқым · Ресми қатысу',
       coverageTitle: 'GreenLeaf корпорациясы ресми түрде әлемнің {count} елінде жұмыс істейді',
       countrySearchPlaceholder: 'Елді іздеу...',
-      familyKicker: 'GreenLeaf Family · Дайын бизнес-модель · Делдалсыз тікелей өндіріс',
+      familyKicker: 'GreenLeaf Family · Дайын бизнес-модель (БИЗНЕС ПОД КЛЮЧ) · Делдалсыз тікелей өндіріс',
       familyTitle: 'Әлемнің 6 елінің өнімдері және 20-дан астам бренд',
       familySubtitle:
         'Экологиялық биоыдырайтын қаптамадағы өндіруші бағасымен премиум сапалы тауарлар.',
@@ -1601,7 +1601,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
         'Күнделікті сұраныстағы тауарларды (Sealuxe, Carich, iLife) қайта сатып алудан құрылымның 12 деңгейіне дейінгі тұрақты пайыз.',
       hybridModelDesc:
         'Бинар + Классика, біріктірілген өрмекші маркетинг-жоспар. Тармақтардағы тауар айналымы жойылмайды және нөлден бастамай өсуге мүмкіндік береді.',
-      starterKicker: 'Бизнесті бастау · Өтелімділік және ваучерлік бағдарлама',
+      starterKicker: 'Дайын бизнес · Бизнесті бастау · Өтелімділік және ваучерлік бағдарлама',
       starterEntryLabel: 'Кіру',
       starterVoucherLabel: 'Ваучер',
       starterDiscountLabel: 'Ваучер бойынша өнімге жеңілдік',
@@ -1847,7 +1847,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       bag: 'Request Bag',
     },
     hero: {
-      kicker: 'Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
+      kicker: 'TURNKEY BUSINESS · Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
       title: 'Ecological Products & International Partnership Platform by GreenLeaf',
       subtitle:
         'High-tech Suzhou industrial park, R&D collaborations with Intercos Italy and CRB Switzerland, 12-level hybrid marketing plan, auto reward program, and global leadership travel.',
@@ -1908,7 +1908,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       hybridModel: 'Cumulative Binary',
       hybridModelDesc:
         'Binary + Classic combined spiderweb marketing plan. Branch turnover never expires and accumulates for steady growth without resets.',
-      starterKicker: 'Business Start · Payback & Voucher Program',
+      starterKicker: 'Turnkey Business · Business Start · Payback & Voucher Program',
       starterEntryLabel: 'Entry',
       starterVoucherLabel: 'Voucher',
       starterDiscountLabel: 'Product discount with voucher',

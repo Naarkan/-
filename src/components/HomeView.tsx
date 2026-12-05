@@ -4,6 +4,7 @@ import { TranslationDict } from '../data/translations';
 import { CmsData, LanguageCode, NavTab, ProductItem } from '../types/cms';
 import { formatSom, getProductPriceSom } from '../utils/currency';
 import { toYouTubeEmbedUrl, toYouTubeWatchUrl } from '../utils/youtube';
+import { CountryFlag } from './CountryFlag';
 import { ResilientImage } from './ResilientImage';
 
 interface HomeViewProps {
@@ -302,64 +303,88 @@ export const HomeView: React.FC<HomeViewProps> = ({ cms, t, language, onNavigate
         </section>
       )}
 
-      {/* Official Coverage: 42 Countries */}
+      {/* Official Coverage: 42 Countries (Printed Colored Typography + Crisp Vector Flags) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        <div className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-8 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <p className="text-xs font-medium text-[#B8862D] mb-2">
-                    {t.home.coverageKicker}
-                  </p>
-                  <h2
-                    className="font-editorial font-semibold text-[#11221B] leading-tight"
-                    style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', textWrap: 'balance' }}
-                  >
-                    {t.home.coverageTitle.replace('{count}', String(corporate.officialCountries?.length ?? 42))}
-                  </h2>
-                </div>
-
-                <div className="relative w-full sm:w-60 shrink-0">
-                  <Search className="w-4 h-4 text-[#11221B]/45 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="search"
-                    value={countryQuery}
-                    onChange={(e) => setCountryQuery(e.target.value)}
-                    placeholder={t.home.countrySearchPlaceholder}
-                    className="w-full pl-9 pr-3 py-2 text-xs bg-[#FAFAF7] border border-[#11221B]/15 rounded-lg focus:outline-none focus:border-[#0F4C3A]"
-                  />
-                </div>
+        <div className="bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-10 space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-[#11221B]/10">
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-gradient-to-r from-[#2E981B] via-[#3FB524] to-[#55CA2E] text-white shadow-xs">
+                <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0" aria-hidden="true">
+                  <circle cx="18" cy="18" r="17" fill="#FFFFFF" />
+                  <path d="M18 4 C21 9 21 13 18 17 C15 13 15 9 18 4 Z" fill="#3FB524" />
+                  <path d="M18 32 C21 27 21 23 18 19 C15 23 15 27 18 32 Z" fill="#3FB524" />
+                  <path d="M4 18 C9 15 13 15 17 18 C13 21 9 21 4 18 Z" fill="#2E981B" />
+                  <path d="M32 18 C27 15 23 15 19 18 C23 21 27 21 32 18 Z" fill="#2E981B" />
+                  <path d="M8 8 C12.5 9.5 15 12 16.5 16.5 C12 15 9.5 12.5 8 8 Z" fill="#4BA7C6" />
+                  <path d="M28 8 C23.5 9.5 21 12 19.5 16.5 C24 15 26.5 12.5 28 8 Z" fill="#4BA7C6" />
+                  <path d="M8 28 C12.5 26.5 15 24 16.5 19.5 C12 21 9.5 23.5 8 28 Z" fill="#4BA7C6" />
+                  <path d="M28 28 C23.5 26.5 21 24 19.5 19.5 C24 21 26.5 23.5 28 28 Z" fill="#4BA7C6" />
+                </svg>
+                <span className="font-editorial text-xl sm:text-2xl font-bold tracking-tight">
+                  Greenleaf
+                </span>
+                <span className="text-white/75" aria-hidden="true">·</span>
+                <span className="text-xs sm:text-sm font-medium text-white/95">
+                  {t.home.coverageKicker}
+                </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
-                {filteredCountries.map((country) => {
-                  const originalIdx = (corporate.officialCountries ?? []).indexOf(country);
-                  return (
-                    <div
-                      key={country}
-                      className="px-3 py-2.5 bg-[#FAFAF7] border border-[#11221B]/10 rounded-lg flex items-center gap-2 text-xs sm:text-sm text-[#11221B]"
-                    >
-                      <span className="font-mono tabular-nums text-[11px] font-semibold text-[#B8862D]">
-                        {String((originalIdx >= 0 ? originalIdx : 0) + 1).padStart(2, '0')}
-                      </span>
-                      <span className="font-medium truncate">{country}</span>
-                    </div>
-                  );
-                })}
-              </div>
+              <h2
+                className="font-editorial font-bold text-[#9B1C24] leading-tight tracking-tight"
+                style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.6rem)', textWrap: 'balance' }}
+              >
+                {t.home.coverageTitle.replace('{count}', String(corporate.officialCountries?.length ?? 42))}
+              </h2>
             </div>
 
-            <div className="lg:col-span-4">
-              <div className="rounded-xl overflow-hidden border border-[#11221B]/10 bg-[#F2F4F0]">
-                <ResilientImage
-                  src="/assets/aistudio/WhatsApp_Image_2026-12-04_at_12.39.48_PM_9fd4afbd.jpeg"
-                  alt={t.home.coverageTitle.replace('{count}', String(corporate.officialCountries?.length ?? 42))}
-                  className="w-full h-auto object-contain"
-                />
-              </div>
+            <div className="relative w-full sm:w-64 shrink-0">
+              <Search className="w-4 h-4 text-[#0F4C3A]/60 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="search"
+                value={countryQuery}
+                onChange={(e) => setCountryQuery(e.target.value)}
+                placeholder={t.home.countrySearchPlaceholder}
+                className="w-full pl-9 pr-3 py-2.5 text-xs sm:text-sm bg-[#F3FAF0] border border-[#0F4C3A]/20 rounded-lg focus:outline-none focus:border-[#0F4C3A]"
+              />
             </div>
           </div>
+
+          {filteredCountries.length > 0 ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-5">
+              {filteredCountries.map((country) => {
+                const originalIdx = (corporate.officialCountries ?? []).indexOf(country);
+                return (
+                  <div
+                    key={country}
+                    className="group p-2.5 bg-[#FAFCF9] hover:bg-[#F1FAEC] border border-[#11221B]/10 hover:border-[#2E981B]/40 rounded-xl transition-colors flex flex-col items-center text-center gap-2"
+                  >
+                    <CountryFlag
+                      countryName={country}
+                      className="transition-transform duration-200 group-hover:-translate-y-0.5"
+                    />
+                    <div className="w-full flex items-center justify-center gap-1.5 leading-tight">
+                      <span className="font-mono tabular-nums text-[11px] font-semibold text-[#B8862D] shrink-0">
+                        {String((originalIdx >= 0 ? originalIdx : 0) + 1).padStart(2, '0')}
+                      </span>
+                      <span className="text-xs sm:text-[13px] font-semibold text-[#0F4C3A] truncate">
+                        {country}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="py-8 text-center text-sm text-[#11221B]/70">
+              <button
+                type="button"
+                onClick={() => setCountryQuery('')}
+                className="px-4 py-2 text-xs font-semibold text-[#0F4C3A] bg-[#F1FAEC] hover:bg-[#E2F5D8] border border-[#0F4C3A]/20 rounded-lg transition-colors"
+              >
+                {countryQuery} ×
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
