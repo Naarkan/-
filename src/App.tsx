@@ -290,7 +290,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
             <div className="md:col-span-5 space-y-3">
-              <div className="font-editorial text-2xl font-semibold text-white">GreenLeaf</div>
+              <div className="font-editorial text-2xl font-semibold text-white">GreenLeaf-Naarkan</div>
               <p className="text-sm text-white/75 leading-relaxed max-w-md">{t.footer.rights}</p>
               <p className="text-xs text-white/60">{t.footer.verifiedNote}</p>
             </div>

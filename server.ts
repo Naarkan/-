@@ -53,11 +53,13 @@ function readCms(): CmsData {
         )
       : DEFAULT_CMS_DATA.marketingLevels;
 
+    const REMOVED_VIDEO_IDS = ['dQw4w9WgXcQ', 'fQgTPb0jwHc'];
+    const isRemovedVideo = (url?: string) =>
+      Boolean(url && REMOVED_VIDEO_IDS.some((id) => url.includes(id)));
+
     const existingLessons = Array.isArray(parsed.lessons) ? parsed.lessons : DEFAULT_CMS_DATA.lessons;
     const nextLessons = existingLessons.map((lesson) =>
-      lesson.id === 'lesson-1' && lesson.videoUrl.includes('dQw4w9WgXcQ')
-        ? { ...lesson, videoUrl: DEFAULT_CMS_DATA.lessons[0].videoUrl }
-        : lesson
+      isRemovedVideo(lesson.videoUrl) ? { ...lesson, videoUrl: '' } : lesson
     );
 
     const legacyProductImages: Record<string, string> = {
@@ -83,12 +85,22 @@ function readCms(): CmsData {
       ...parsed,
       corporate: {
         ...mergedCorporate,
-        featuredVideoUrl:
-          mergedCorporate.featuredVideoUrl || DEFAULT_CMS_DATA.corporate.featuredVideoUrl,
+        featuredVideoUrl: isRemovedVideo(mergedCorporate.featuredVideoUrl)
+          ? ''
+          : mergedCorporate.featuredVideoUrl ?? '',
         officialCountries:
           Array.isArray(mergedCorporate.officialCountries) && mergedCorporate.officialCountries.length > 0
             ? mergedCorporate.officialCountries
             : DEFAULT_CMS_DATA.corporate.officialCountries,
+        autoBonusRequirements: (
+          Array.isArray(mergedCorporate.autoBonusRequirements)
+            ? mergedCorporate.autoBonusRequirements
+            : DEFAULT_CMS_DATA.corporate.autoBonusRequirements
+        ).map((req) =>
+          req.includes('ИП / самозанятость')
+            ? DEFAULT_CMS_DATA.corporate.autoBonusRequirements[3]
+            : req
+        ),
         autoBonusRewards: mergedCorporate.autoBonusRewards.map((row) =>
           row.tier.includes('Исполнительный Директор')
             ? { ...row, tier: 'Уровень Директор 1–6 звезды' }
@@ -178,15 +190,16 @@ function buildGreenleafSystemInstruction(cms: CmsData, language: LanguageCode): 
     .map((s) => `- ${s.label} (${s.handle}): ${s.url}`)
     .join('\n');
 
-  return `You are the official multilingual AI consultant on the GreenLeaf International Partner Portal.
+  return `You are the official multilingual AI consultant on the GreenLeaf-Naarkan portal for private individuals (физические лица — both personal/family shoppers and individual F2C2C partners without needing ИП or a legal business entity).
 Active portal language: ${LANGUAGE_NAMES[language]}.
 Default reply language: ${LANGUAGE_NAMES[language]} — unless the user explicitly writes in another supported language (Russian, Kyrgyz, Turkish, Uzbek, Kazakh, English), in which case answer naturally in the user's message language.
 
 STRICT RULES:
-1. Answer ONLY using the verified GreenLeaf portal facts provided below. Never invent unverified prices, medical claims, guaranteed profits, or fake data.
-2. If the user asks something outside these facts, politely state what is not covered in the portal knowledge base and recommend contacting a regional service center or WhatsApp curator (${contacts.whatsappNumber}).
-3. Keep replies concise, warm, helpful, and easy to read (2–5 short sentences or clean bullet points with dashes "- "; avoid heavy markdown headers like ###).
-4. Guide visitors to relevant portal sections when helpful (Products Catalog, Marketing Plan, Travel & Promos, Auto Bonus, Training Academy, Contacts, Become Partner).
+1. Answer ONLY using the verified GreenLeaf-Naarkan portal facts provided below. Never invent unverified prices, medical claims, guaranteed profits, or fake data.
+2. Emphasize that private individuals (физические лица) can order eco-products for themselves and their family or start a personal F2C2C partnership directly without registering an ИП or company.
+3. If the user asks something outside these facts, politely state what is not covered in the portal knowledge base and recommend contacting a regional service center or WhatsApp curator (${contacts.whatsappNumber}).
+4. Keep replies concise, warm, helpful, and easy to read (2–5 short sentences or clean bullet points with dashes "- "; avoid heavy markdown headers like ###).
+5. Guide visitors to relevant portal sections when helpful (Products Catalog, Marketing Plan, Travel & Promos, Auto Bonus, Training Academy, Contacts, Become Partner).
 
 === CORPORATE OVERVIEW ===
 Official Name: ${corporate.officialName}

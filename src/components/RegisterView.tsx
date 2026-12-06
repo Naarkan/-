@@ -22,6 +22,7 @@ export const RegisterView: React.FC<RegisterViewProps> = ({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [preferredLanguage, setPreferredLanguage] = useState<LanguageCode>(defaultLanguage);
+  const [roleType, setRoleType] = useState<'buyer' | 'partner'>('partner');
   const [sponsorCode, setSponsorCode] = useState('');
   const [goal, setGoal] = useState('');
 
@@ -38,6 +39,9 @@ export const RegisterView: React.FC<RegisterViewProps> = ({
       return;
     }
 
+    const roleLabelText = roleType === 'buyer' ? t.register.roleBuyer : t.register.rolePartner;
+    const composedGoal = goal.trim() ? `[${roleLabelText}] ${goal.trim()}` : roleLabelText;
+
     setSubmitting(true);
     try {
       const response = await fetch('/api/partners', {
@@ -51,7 +55,7 @@ export const RegisterView: React.FC<RegisterViewProps> = ({
           email,
           preferredLanguage,
           sponsorCode,
-          goal,
+          goal: composedGoal,
         }),
       });
 
@@ -87,6 +91,7 @@ export const RegisterView: React.FC<RegisterViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Info Column */}
         <div className="lg:col-span-5 bg-white border border-white/80 shadow-sm rounded-2xl p-6 sm:p-8 space-y-6">
+          <p className="text-xs font-medium text-[#B8862D]">{t.register.individualKicker}</p>
           <h1
             className="font-editorial font-semibold text-[#11221B] leading-tight"
             style={{ fontSize: 'clamp(2rem, 3.5vw, 2.85rem)', textWrap: 'balance' }}
@@ -163,6 +168,36 @@ export const RegisterView: React.FC<RegisterViewProps> = ({
                   {errorMsg}
                 </div>
               )}
+
+              <div>
+                <div className="block text-xs font-semibold text-[#11221B] mb-1.5">
+                  {t.register.roleLabel}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-1 bg-[#F2F4F0] rounded-lg border border-[#11221B]/10">
+                  <button
+                    type="button"
+                    onClick={() => setRoleType('buyer')}
+                    className={`px-3 py-2 text-xs font-medium rounded-md transition-colors text-center ${
+                      roleType === 'buyer'
+                        ? 'bg-white text-[#0F4C3A] shadow-xs'
+                        : 'text-[#11221B]/70 hover:text-[#11221B]'
+                    }`}
+                  >
+                    {t.register.roleBuyer}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRoleType('partner')}
+                    className={`px-3 py-2 text-xs font-medium rounded-md transition-colors text-center ${
+                      roleType === 'partner'
+                        ? 'bg-white text-[#0F4C3A] shadow-xs'
+                        : 'text-[#11221B]/70 hover:text-[#11221B]'
+                    }`}
+                  >
+                    {t.register.rolePartner}
+                  </button>
+                </div>
+              </div>
 
               <div>
                 <label htmlFor="reg-name" className="block text-xs font-semibold text-[#11221B] mb-1.5">

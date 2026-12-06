@@ -127,6 +127,12 @@ export interface TranslationDict {
     bagEmpty: string;
     bagTotal: string;
     bagSendOrder: string;
+    bagIndividualNote: string;
+    bagCustomerName: string;
+    bagCustomerPhone: string;
+    bagPickup: string;
+    bagDelivery: string;
+    bagDeliveryAddress: string;
     close: string;
   };
   travel: {
@@ -189,8 +195,12 @@ export interface TranslationDict {
     hoursLabel: string;
   };
   register: {
+    individualKicker: string;
     title: string;
     subtitle: string;
+    roleLabel: string;
+    roleBuyer: string;
+    rolePartner: string;
     benefitsTitle: string;
     benefit1: string;
     benefit2: string;
@@ -315,7 +325,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       kicker: 'БИЗНЕС ПОД КЛЮЧ · Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
       title: 'Экологичная продукция и международная платформа партнёрства GreenLeaf',
       subtitle:
-        'Высокотехнологичное производство в Сучжоу, коллаборации с европейскими научными центрами Intercos и CRB, 12-уровневый маркетинг-план, автопрограмма и глобальные путешествия.',
+        'Для физических лиц (для себя, семьи и личного дохода без ИП и юрлица): сертифицированная продукция из 6 стран мира с ценами в сомах, 12-уровневый маркетинг-план, автопрограмма и путешествия.',
       primaryBtn: 'Регистрация партнёра',
       secondaryBtn: 'Каталог продукции',
       statFounded: 'Научная база с 1998 г.',
@@ -417,11 +427,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       ingredientsLabel: 'Состав и активные компоненты',
       usageLabel: 'Способ применения',
       unitLabel: 'Фасовка / объём',
-      bagTitle: 'Заявка на продукцию',
+      bagTitle: 'Заказ для физического лица',
       bagEmpty:
-        'Добавьте товары из каталога для расчёта PV и оформления заказа через сервисный центр.',
-      bagTotal: 'Итого по заявке',
-      bagSendOrder: 'Оформить заявку в WhatsApp',
+        'Добавьте товары из каталога для расчёта суммы в сомах, PV и оформления заказа с доставкой или самовывозом.',
+      bagTotal: 'Итого по заказу',
+      bagSendOrder: 'Оформить заказ в WhatsApp',
+      bagIndividualNote: 'Покупка для физического лица · без ИП и юрлица',
+      bagCustomerName: 'Имя и фамилия',
+      bagCustomerPhone: 'Телефон / WhatsApp',
+      bagPickup: 'Самовывоз из центра',
+      bagDelivery: 'Доставка по адресу',
+      bagDeliveryAddress: 'Город и адрес доставки',
       close: 'Закрыть',
     },
     travel: {
@@ -489,13 +505,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       hoursLabel: 'График работы',
     },
     register: {
-      title: 'Регистрация партнёров GreenLeaf',
+      individualKicker: 'Для физических лиц · Регистрация без ИП и юрлица',
+      title: 'Регистрация физического лица в GreenLeaf-Naarkan',
       subtitle:
-        'Оставьте заявку, чтобы получить персональный ID, доступ к партнёрским ценам F2C2C, обучение в академии и сопровождение наставника.',
-      benefitsTitle: 'Преимущества партнёра F2C2C',
-      benefit1: '01. Персональный международный ID партнёра GreenLeaf',
-      benefit2: '02. Партнёрские цены напрямую от производителя в Сучжоу',
-      benefit3: '03. Доступ к 12-уровневой системе вознаграждений и автобонусу',
+        'Оформите персональный ID физического лица без открытия ИП или компании: заказывайте эко-продукцию для себя и семьи или развивайте личный доход с поддержкой наставника.',
+      roleLabel: 'Формат участия',
+      roleBuyer: 'Покупатель (для себя и семьи)',
+      rolePartner: 'Партнёр F2C2C (доход для физлица)',
+      benefitsTitle: 'Возможности для физического лица',
+      benefit1: '01. Персональный международный ID без открытия ИП и юрлица',
+      benefit2: '02. Цены от производителя в Сучжоу для личных покупок и семьи',
+      benefit3: '03. Доступ к 12-уровневым начислениям, ваучеру и автобонусу',
       benefit4:
         '04. Обучение в академии на русском, кыргызском, турецком, узбекском, казахском и английском',
       defaultCountry: 'Кыргызстан',
@@ -579,7 +599,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       brandOptCabevin: 'Cabevin (Франция)',
     },
     chatbot: {
-      title: 'Консультант GreenLeaf',
+      title: 'Консультант GreenLeaf-Naarkan',
       subtitle: 'Продукция · Маркетинг · Партнёрство',
       openLabel: 'Онлайн-помощник',
       closeLabel: 'Закрыть чат',
@@ -588,7 +608,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       send: 'Отправить',
       sending: 'Формирую ответ...',
       greeting:
-        'Здравствуйте! Я консультант портала GreenLeaf. Помогу с выбором продукции, условиями старта ($400 и ваучер $1,500), 12-уровневым маркетинг-планом, автопрограммой и контактами сервисных центров.',
+        'Здравствуйте! Я консультант портала GreenLeaf-Naarkan. Помогу с выбором продукции, условиями старта ($400 и ваучер $1,500), 12-уровневым маркетинг-планом, автопрограммой и контактами сервисных центров.',
       quickQuestions: [
         'Какие условия старта на пакет $400 и ваучер $1,500?',
         'Из каких стран продукция и какие бренды есть в каталоге?',
@@ -597,11 +617,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       errorGeneric: 'Не удалось получить ответ от сервера. Попробуйте ещё раз.',
     },
     footer: {
-      rights: 'Международный информационно-партнёрский портал GreenLeaf.',
+      rights: 'Международный информационно-партнёрский портал GreenLeaf-Naarkan.',
       authorLabel: 'Автор проекта',
       manageSite: 'Редактировать контент сайта',
       verifiedNote: 'На основе официальной информации Suzhou Greenleaf Daily Commodity Co., Ltd.',
-      copyrightSuffix: 'Международный портал GreenLeaf',
+      copyrightSuffix: 'Международный портал GreenLeaf-Naarkan',
     },
   },
   ky: {
@@ -622,7 +642,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       kicker: 'БИЗНЕС ПОД КЛЮЧ (Даяр бизнес) · Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
       title: 'Экологиялык продукция жана GreenLeaf эл аралык өнөктөштүк платформасы',
       subtitle:
-        'Сучжоудагы жогорку технологиялык өндүрүш, Европалык Intercos жана CRB илимий борборлору менен кызматташуу, 12 деңгээлдүү маркетинг-план, автопрограмма жана дүйнөлүк саякаттар.',
+        'Жеке жактар (физикалык жактар) үчүн ИП жана юридикалык жак ачпастан: дүйнөнүн 6 өлкөсүнөн сом баасында тастыкталган эко-товарлар, 12 деңгээлдүү маркетинг-план, автопрограмма жана саякаттар.',
       primaryBtn: 'Өнөктөш болуп катталуу',
       secondaryBtn: 'Продукция каталогу',
       statFounded: '1998-жылдан бери илимий база',
@@ -724,11 +744,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       ingredientsLabel: 'Курамы жана активдүү заттар',
       usageLabel: 'Колдонуу тартиби',
       unitLabel: 'Көлөмү / таңгагы',
-      bagTitle: 'Продукцияга өтүнмө',
+      bagTitle: 'Жеке жактын буйрутмасы',
       bagEmpty:
-        'PV эсептөө жана тейлөө борбору аркылуу буйрутма берүү үчүн товар кошуңуз.',
+        'Сом менен сумманы, PV көлөмүн эсептөө жана жеткирүү же алып кетүү менен буйрутма берүү үчүн товар кошуңуз.',
       bagTotal: 'Жалпы сумма',
-      bagSendOrder: 'WhatsApp аркылуу жөнөтүү',
+      bagSendOrder: 'WhatsApp аркылуу буйрутма берүү',
+      bagIndividualNote: 'Жеке жак (физикалык жак) үчүн · ИП талап кылынбайт',
+      bagCustomerName: 'Аты-жөнү',
+      bagCustomerPhone: 'Телефон / WhatsApp',
+      bagPickup: 'Борбордон алып кетүү',
+      bagDelivery: 'Дарек боюнча жеткирүү',
+      bagDeliveryAddress: 'Шаар жана жеткирүү дареги',
       close: 'Жабуу',
     },
     travel: {
@@ -796,13 +822,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       hoursLabel: 'Иш убактысы',
     },
     register: {
-      title: 'GreenLeaf өнөктөшүн каттоо',
+      individualKicker: 'Жеке жактар үчүн · ИП жана компания ачпастан катталуу',
+      title: 'Жеке жакты GreenLeaf-Naarkan тутумуна каттоо',
       subtitle:
-        'Жеке ID алуу, F2C2C бааларына жетүү, академияда окуу жана насаатчынын колдоосу үчүн өтүнмө калтырыңыз.',
-      benefitsTitle: 'F2C2C өнөктөшүнүн артыкчылыктары',
-      benefit1: '01. GreenLeaf өнөктөшүнүн жеке эл аралык ID номери',
-      benefit2: '02. Сучжоудагы өндүрүүчүдөн түз өнөктөштүк баалар',
-      benefit3: '03. 12 деңгээлдүү сый акы системасына жана автобонуска жетүү',
+        'ИП же юридикалык жак ачпастан жеке ID алыңыз: үй-бүлөңүз үчүн эко-товарларды сатып алыңыз же насаатчынын колдоосу менен жеке киреше куруңуз.',
+      roleLabel: 'Катышуу форматы',
+      roleBuyer: 'Сатып алуучу (өзүм жана үй-бүлө үчүн)',
+      rolePartner: 'F2C2C өнөктөшү (жеке жак үчүн киреше)',
+      benefitsTitle: 'Жеке жактар үчүн мүмкүнчүлүктөр',
+      benefit1: '01. ИП жана компания ачпастан жеке эл аралык ID номери',
+      benefit2: '02. Өзүңүз жана үй-бүлөңүз үчүн Сучжоу өндүрүүчүсүнөн түз баалар',
+      benefit3: '03. 12 деңгээлдүү сый акы тутумуна, ваучерге жана автобонуска жетүү',
       benefit4:
         '04. Орус, кыргыз, түрк, өзбек, казак жана англис тилдеринде академияда окуу',
       defaultCountry: 'Кыргызстан',
@@ -886,7 +916,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       brandOptCabevin: 'Cabevin (Франция)',
     },
     chatbot: {
-      title: 'GreenLeaf кеңешчиси',
+      title: 'GreenLeaf-Naarkan кеңешчиси',
       subtitle: 'Продукция · Маркетинг · Өнөктөштүк',
       openLabel: 'Онлайн жардамчы',
       closeLabel: 'Чатты жабуу',
@@ -895,7 +925,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       send: 'Жөнөтүү',
       sending: 'Жооп даярдалууда...',
       greeting:
-        'Саламатсызбы! Мен GreenLeaf порталынын кеңешчисимин. Продукция тандоого, $400 старт пакет жана $1,500 ваучер шарттарына, 12 деңгээлдүү маркетинг-планга жана тейлөө борборлору боюнча жардам берем.',
+        'Саламатсызбы! Мен GreenLeaf-Naarkan порталынын кеңешчисимин. Продукция тандоого, $400 старт пакет жана $1,500 ваучер шарттарына, 12 деңгээлдүү маркетинг-планга жана тейлөө борборлору боюнча жардам берем.',
       quickQuestions: [
         '$400 пакетке кирүү жана $1,500 ваучер шарттары кандай?',
         'Каталогдо кайсы өлкөлөрдүн продукциясы жана бренддери бар?',
@@ -904,11 +934,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       errorGeneric: 'Серверден жооп алуу мүмкүн болгон жок. Кайра аракет кылып көрүңүз.',
     },
     footer: {
-      rights: 'GreenLeaf эл аралык маалыматтык-өнөктөштүк порталы.',
+      rights: 'GreenLeaf-Naarkan эл аралык маалыматтык-өнөктөштүк порталы.',
       authorLabel: 'Долбоордун автору',
       manageSite: 'Сайт контентин түзөтүү',
       verifiedNote: 'Suzhou Greenleaf Daily Commodity Co., Ltd. расмий маалыматына негизделген.',
-      copyrightSuffix: 'GreenLeaf эл аралык порталы',
+      copyrightSuffix: 'GreenLeaf-Naarkan эл аралык порталы',
     },
   },
   tr: {
@@ -929,7 +959,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       kicker: 'ANAHTAR TESLİM İŞ (БИЗНЕС ПОД КЛЮЧ) · Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
       title: 'Ekolojik Ürünler ve Küresel GreenLeaf İş Ortaklığı Platformu',
       subtitle:
-        'Suzhou yüksek teknoloji üretimi, Intercos ve CRB Avrupa Ar-Ge iş birlikleri, 12 seviyeli pazarlama planı, oto bonus programı ve uluslararası liderlik seyahatleri.',
+        'Gerçek kişiler (bireysel kullanıcılar) için şirket kurma zorunluluğu olmadan: 6 ülkeden sertifikalı ekolojik ürünler, 12 seviyeli pazarlama planı, oto bonus ve uluslararası seyahatler.',
       primaryBtn: 'İş Ortağı Başvurusu',
       secondaryBtn: 'Ürün Kataloğu',
       statFounded: '1998 yılından beri Ar-Ge kökeni',
@@ -1031,11 +1061,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       ingredientsLabel: 'İçerik ve Aktif Bileşenler',
       usageLabel: 'Kullanım Şekli',
       unitLabel: 'Birim / Hacim',
-      bagTitle: 'Ürün Talep Listesi',
+      bagTitle: 'Bireysel Sipariş Sepeti',
       bagEmpty:
-        'PV hesaplamak ve hizmet merkezi üzerinden sipariş oluşturmak için ürün ekleyin.',
-      bagTotal: 'Toplam Tutar',
-      bagSendOrder: 'WhatsApp ile Talep Gönder',
+        'Toplam tutarı, PV puanını görmek ve teslimat veya şubeden teslim alma ile sipariş oluşturmak için ürün ekleyin.',
+      bagTotal: 'Sipariş Toplamı',
+      bagSendOrder: 'WhatsApp ile Sipariş Ver',
+      bagIndividualNote: 'Gerçek kişiler (bireysel alıcılar) için · Şirket gerekmez',
+      bagCustomerName: 'Ad Soyad',
+      bagCustomerPhone: 'Telefon / WhatsApp',
+      bagPickup: 'Merkezden Teslim Al',
+      bagDelivery: 'Adrese Teslimat',
+      bagDeliveryAddress: 'Şehir ve teslimat adresi',
       close: 'Kapat',
     },
     travel: {
@@ -1103,13 +1139,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       hoursLabel: 'Çalışma Saatleri',
     },
     register: {
-      title: 'GreenLeaf İş Ortağı Kaydı',
+      individualKicker: 'Gerçek Kişiler İçin · Şirket Kurmadan Bireysel Kayıt',
+      title: 'GreenLeaf-Naarkan Bireysel Üyelik Kaydı',
       subtitle:
-        'Kişisel ID almak, F2C2C ortak fiyatlarına erişmek ve akademi eğitimlerine katılmak için başvurunuzu iletin.',
-      benefitsTitle: 'F2C2C İş Ortağı Avantajları',
-      benefit1: '01. Kişisel uluslararası GreenLeaf iş ortağı kimliği (ID)',
-      benefit2: '02. Suzhou’daki üreticiden doğrudan iş ortağı fiyatları',
-      benefit3: '03. 12 seviyeli kazanç sistemine ve oto bonus programına erişim',
+        'Şirket açmadan kişisel ID edinin: kendiniz ve aileniz için ekolojik ürünler sipariş edin veya mentor desteğiyle bireysel gelir elde edin.',
+      roleLabel: 'Katılım Türü',
+      roleBuyer: 'Bireysel Alıcı (kendim ve ailem için)',
+      rolePartner: 'F2C2C İş Ortağı (bireysel kazanç)',
+      benefitsTitle: 'Gerçek Kişiler İçin Avantajlar',
+      benefit1: '01. Şirket gerekmeden kişisel uluslararası ID numarası',
+      benefit2: '02. Kişisel ve aile alışverişleriniz için üretici fiyatları',
+      benefit3: '03. 12 seviyeli kazanç sistemine, kupona ve oto bonusa erişim',
       benefit4:
         '04. Türkçe, Rusça, Kırgızca, Özbekçe, Kazakça ve İngilizce akademi eğitimleri',
       defaultCountry: 'Türkiye',
@@ -1193,7 +1233,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       brandOptCabevin: 'Cabevin (Fransa)',
     },
     chatbot: {
-      title: 'GreenLeaf Danışmanı',
+      title: 'GreenLeaf-Naarkan Danışmanı',
       subtitle: 'Ürünler · Pazarlama · İş Ortaklığı',
       openLabel: 'Canlı Asistan',
       closeLabel: 'Sohbeti kapat',
@@ -1202,7 +1242,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       send: 'Gönder',
       sending: 'Yanıt hazırlanıyor...',
       greeting:
-        'Merhaba! Ben GreenLeaf portalı danışmanıyım. Ürün seçimi, $400 başlangıç paketi ve $1.500 kupon programı, 12 seviyeli pazarlama planı ve hizmet merkezleri hakkında size yardımcı olabilirim.',
+        'Merhaba! Ben GreenLeaf-Naarkan portalı danışmanıyım. Ürün seçimi, $400 başlangıç paketi ve $1.500 kupon programı, 12 seviyeli pazarlama planı ve hizmet merkezleri hakkında size yardımcı olabilirim.',
       quickQuestions: [
         '$400 başlangıç paketi ve $1.500 kupon şartları nelerdir?',
         'Katalogda hangi ülkelerin ürünleri ve markaları var?',
@@ -1211,11 +1251,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       errorGeneric: 'Sunucudan yanıt alınamadı. Lütfen tekrar deneyin.',
     },
     footer: {
-      rights: 'GreenLeaf Uluslararası Bilgi ve İş Ortaklığı Portalı.',
+      rights: 'GreenLeaf-Naarkan Uluslararası Bilgi ve İş Ortaklığı Portalı.',
       authorLabel: 'Proje Yazarı',
       manageSite: 'Site İçeriğini Düzenle',
       verifiedNote: 'Suzhou Greenleaf Daily Commodity Co., Ltd. resmi verilerine dayanmaktadır.',
-      copyrightSuffix: 'GreenLeaf Uluslararası Portalı',
+      copyrightSuffix: 'GreenLeaf-Naarkan Uluslararası Portalı',
     },
   },
   uz: {
@@ -1236,7 +1276,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       kicker: 'TAYYOR BIZNES (БИЗНЕС ПОД КЛЮЧ) · Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
       title: 'Ekologik mahsulotlar va xalqaro GreenLeaf hamkorlik platformasi',
       subtitle:
-        "Suchjoudagi yuqori texnologiyali ishlab chiqarish, Yevropaning Intercos va CRB ilmiy markazlari bilan hamkorlik, 12 bosqichli marketing rejasi, avtodastur va xalqaro sayohatlar.",
+        "Jismoniy shaxslar uchun (YaTT yoki yuridik shaxs ochmasdan): dunyoning 6 mamlakatidan sertifikatlangan eko-mahsulotlar, 12 darajali marketing rejasi, avtodastur va xalqaro sayohatlar.",
       primaryBtn: "Hamkor bo'lib ro'yxatdan o'tish",
       secondaryBtn: 'Mahsulotlar katalogi',
       statFounded: '1998-yildan beri ilmiy asos',
@@ -1338,11 +1378,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       ingredientsLabel: 'Tarkibi va faol moddalar',
       usageLabel: "Qo'llash usuli",
       unitLabel: 'Hajmi / qadogʻi',
-      bagTitle: 'Mahsulot buyurtmasi',
+      bagTitle: 'Jismoniy shaxs buyurtmasi',
       bagEmpty:
-        "PV hisoblash va xizmat ko'rsatish markazi orqali buyurtma berish uchun mahsulot qo'shing.",
+        "Summa va PVni hisoblash hamda yetkazib berish yoki markazdan olib ketish bilan buyurtma berish uchun mahsulot qo'shing.",
       bagTotal: 'Jami summa',
-      bagSendOrder: 'WhatsApp orqali yuborish',
+      bagSendOrder: 'WhatsApp orqali buyurtma berish',
+      bagIndividualNote: 'Jismoniy shaxslar uchun · YaTT va yuridik shaxs talab etilmaydi',
+      bagCustomerName: 'Ism va familiya',
+      bagCustomerPhone: 'Telefon / WhatsApp',
+      bagPickup: 'Markazdan olib ketish',
+      bagDelivery: 'Manzilga yetkazib berish',
+      bagDeliveryAddress: 'Shahar va yetkazib berish manzili',
       close: 'Yopish',
     },
     travel: {
@@ -1410,13 +1456,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       hoursLabel: 'Ish vaqti',
     },
     register: {
-      title: "GreenLeaf hamkorini ro'yxatdan o'tkazish",
+      individualKicker: "Jismoniy shaxslar uchun · YaTT va yuridik shaxssiz ro'yxatdan o'tish",
+      title: "Jismoniy shaxsni GreenLeaf-Naarkan tizimiga ro'yxatdan o'tkazish",
       subtitle:
-        "Shaxsiy ID olish, F2C2C narxlaridan foydalanish va akademiyada o'qish uchun ariza qoldiring.",
-      benefitsTitle: 'F2C2C hamkorining afzalliklari',
-      benefit1: '01. GreenLeaf hamkorining shaxsiy xalqaro ID raqami',
-      benefit2: "02. Suchjoudagi ishlab chiqaruvchidan to'g'ridan-to'g'ri hamkorlik narxlari",
-      benefit3: '03. 12 darajali mukofotlash tizimi va avtobonusga kirish',
+        "YaTT yoki kompaniya ochmasdan shaxsiy ID oling: o'zingiz va oilangiz uchun eko-mahsulotlarni xarid qiling yoki ustoz ko'magida shaxsiy daromad oling.",
+      roleLabel: 'Ishtirok etish shakli',
+      roleBuyer: "Xaridor (o'zim va oilam uchun)",
+      rolePartner: 'F2C2C hamkori (jismoniy shaxs daromadi)',
+      benefitsTitle: 'Jismoniy shaxs imkoniyatlari',
+      benefit1: '01. YaTT va yuridik shaxssiz shaxsiy xalqaro ID raqami',
+      benefit2: "02. Shaxsiy va oilaviy xaridlar uchun ishlab chiqaruvchi narxlari",
+      benefit3: '03. 12 darajali mukofotlash tizimi, vaucher va avtobonusga kirish',
       benefit4:
         "04. O'zbek, rus, qirg'iz, turk, qozoq va ingliz tillarida akademiya ta'limi",
       defaultCountry: "O'zbekiston",
@@ -1500,7 +1550,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       brandOptCabevin: 'Cabevin (Fransiya)',
     },
     chatbot: {
-      title: 'GreenLeaf Maslahatchisi',
+      title: 'GreenLeaf-Naarkan Maslahatchisi',
       subtitle: 'Mahsulotlar · Marketing · Hamkorlik',
       openLabel: 'Onlayn yordamchi',
       closeLabel: 'Chatni yopish',
@@ -1509,7 +1559,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       send: 'Yuborish',
       sending: 'Javob tayyorlanmoqda...',
       greeting:
-        "Assalomu alaykum! Men GreenLeaf portali maslahatchisiman. Mahsulot tanlash, $400 start paketi va $1,500 vaucher shartlari, 12 darajali marketing rejasi hamda xizmat markazlari bo'yicha yordam beraman.",
+        "Assalomu alaykum! Men GreenLeaf-Naarkan portali maslahatchisiman. Mahsulot tanlash, $400 start paketi va $1,500 vaucher shartlari, 12 darajali marketing rejasi hamda xizmat markazlari bo'yicha yordam beraman.",
       quickQuestions: [
         '$400 paket va $1,500 vaucher dasturi qanday ishlaydi?',
         'Katalogda qaysi davlatlarning mahsulotlari va brendlari bor?',
@@ -1518,11 +1568,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       errorGeneric: "Serverdan javob olib bo'lmadi. Iltimos, qayta urinib ko'ring.",
     },
     footer: {
-      rights: 'GreenLeaf xalqaro axborot va hamkorlik portali.',
+      rights: 'GreenLeaf-Naarkan xalqaro axborot va hamkorlik portali.',
       authorLabel: 'Loyiha muallifi',
       manageSite: 'Sayt kontentini tahrirlash',
       verifiedNote: "Suzhou Greenleaf Daily Commodity Co., Ltd. rasmiy ma'lumotlari asosida.",
-      copyrightSuffix: 'GreenLeaf xalqaro portali',
+      copyrightSuffix: 'GreenLeaf-Naarkan xalqaro portali',
     },
   },
   kk: {
@@ -1543,7 +1593,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       kicker: 'ДАЙЫН БИЗНЕС (БИЗНЕС ПОД КЛЮЧ) · Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
       title: 'Экологиялық өнімдер және GreenLeaf халықаралық серіктестік платформасы',
       subtitle:
-        'Сучжоудағы жоғары технологиялық өндіріс, еуропалық Intercos және CRB ғылыми орталықтарымен серіктестік, 12 деңгейлі маркетинг-жоспар, автобағдарлама және әлемдік саяхаттар.',
+        'Жеке тұлғалар (физикалық тұлғалар) үшін ЖК және заңды тұлға ашпай-ақ: әлемнің 6 елінен сертификатталған эко-өнімдер, 12 деңгейлі маркетинг-жоспар, автобағдарлама және саяхаттар.',
       primaryBtn: 'Серіктес ретінде тіркелу',
       secondaryBtn: 'Өнімдер каталогы',
       statFounded: '1998 жылдан бергі ғылыми негіз',
@@ -1645,11 +1695,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       ingredientsLabel: 'Құрамы мен белсенді компоненттері',
       usageLabel: 'Қолдану тәсілі',
       unitLabel: 'Көлемі / қаптамасы',
-      bagTitle: 'Өнімге өтінім',
+      bagTitle: 'Жеке тұлғаның тапсырысы',
       bagEmpty:
-        'PV есептеу және сервис орталығы арқылы тапсырыс беру үшін өнім қосыңыз.',
+        'Сома мен PV есептеу және жеткізу немесе орталықтан алып кету арқылы тапсырыс беру үшін өнім қосыңыз.',
       bagTotal: 'Жалпы сома',
-      bagSendOrder: 'WhatsApp арқылы жіберу',
+      bagSendOrder: 'WhatsApp арқылы тапсырыс беру',
+      bagIndividualNote: 'Жеке тұлғалар үшін · ЖК және заңды тұлға талап етілмейді',
+      bagCustomerName: 'Аты-жөні',
+      bagCustomerPhone: 'Телефон / WhatsApp',
+      bagPickup: 'Орталықтан алып кету',
+      bagDelivery: 'Мекенжайға жеткізу',
+      bagDeliveryAddress: 'Қала және жеткізу мекенжайы',
       close: 'Жабу',
     },
     travel: {
@@ -1717,13 +1773,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       hoursLabel: 'Жұмыс уақыты',
     },
     register: {
-      title: 'GreenLeaf серіктесін тіркеу',
+      individualKicker: 'Жеке тұлғалар үшін · ЖК және ЖШС-сіз тіркелу',
+      title: 'Жеке тұлғаны GreenLeaf-Naarkan жүйесіне тіркеу',
       subtitle:
-        'Жеке ID алу, F2C2C бағаларына қол жеткізу және академияда оқу үшін өтінім қалдырыңыз.',
-      benefitsTitle: 'F2C2C серіктесінің артықшылықтары',
-      benefit1: '01. GreenLeaf серіктесінің жеке халықаралық ID нөмірі',
-      benefit2: '02. Сучжоудағы өндірушіден тікелей серіктестік бағалар',
-      benefit3: '03. 12 деңгейлі сыйақы жүйесі мен автобонусқа қол жеткізу',
+        'ЖК немесе компания ашпай-ақ жеке ID алыңыз: өзіңіз және отбасыңыз үшін эко-өнімдерге тапсырыс беріңіз немесе тәлімгердің қолдауымен жеке табыс табыңыз.',
+      roleLabel: 'Қатысу форматы',
+      roleBuyer: 'Сатып алушы (өзім және отбасым үшін)',
+      rolePartner: 'F2C2C серіктесі (жеке тұлға табысы)',
+      benefitsTitle: 'Жеке тұлға мүмкіндіктері',
+      benefit1: '01. ЖК және заңды тұлғасыз жеке халықаралық ID нөмірі',
+      benefit2: '02. Өзіңіз және отбасыңыз үшін Сучжоу өндірушісінен тікелей бағалар',
+      benefit3: '03. 12 деңгейлі сыйақы жүйесіне, ваучерге және автобонусқа қол жеткізу',
       benefit4:
         '04. Орыс, қырғыз, түрік, өзбек, қазақ және ағылшын тілдерінде академияда оқу',
       defaultCountry: 'Қазақстан',
@@ -1807,7 +1867,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       brandOptCabevin: 'Cabevin (Франция)',
     },
     chatbot: {
-      title: 'GreenLeaf кеңесшісі',
+      title: 'GreenLeaf-Naarkan кеңесшісі',
       subtitle: 'Өнімдер · Маркетинг · Серіктестік',
       openLabel: 'Онлайн көмекші',
       closeLabel: 'Чатты жабу',
@@ -1816,7 +1876,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       send: 'Жіберу',
       sending: 'Жауап дайындалуда...',
       greeting:
-        'Сәлеметсіз бе! Мен GreenLeaf порталының кеңесшісімін. Өнім таңдауға, $400 бастапқы пакет пен $1,500 ваучер шарттарына, 12 деңгейлі маркетинг-жоспарға және сервис орталықтары бойынша көмектесемін.',
+        'Сәлеметсіз бе! Мен GreenLeaf-Naarkan порталының кеңесшісімін. Өнім таңдауға, $400 бастапқы пакет пен $1,500 ваучер шарттарына, 12 деңгейлі маркетинг-жоспарға және сервис орталықтары бойынша көмектесемін.',
       quickQuestions: [
         '$400 пакетке кіру және $1,500 ваучер шарттары қандай?',
         'Каталогта қай елдердің өнімдері мен брендтері бар?',
@@ -1825,11 +1885,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       errorGeneric: 'Серверден жауап алу мүмкін болмады. Қайталап көріңіз.',
     },
     footer: {
-      rights: 'GreenLeaf халықаралық ақпараттық-серіктестік порталы.',
+      rights: 'GreenLeaf-Naarkan халықаралық ақпараттық-серіктестік порталы.',
       authorLabel: 'Жоба авторы',
       manageSite: 'Сайт контентін өңдеу',
       verifiedNote: 'Suzhou Greenleaf Daily Commodity Co., Ltd. ресми деректеріне негізделген.',
-      copyrightSuffix: 'GreenLeaf халықаралық порталы',
+      copyrightSuffix: 'GreenLeaf-Naarkan халықаралық порталы',
     },
   },
   en: {
@@ -1850,7 +1910,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       kicker: 'TURNKEY BUSINESS · Suzhou Greenleaf Daily Commodity Co., Ltd. · F2C2C',
       title: 'Ecological Products & International Partnership Platform by GreenLeaf',
       subtitle:
-        'High-tech Suzhou industrial park, R&D collaborations with Intercos Italy and CRB Switzerland, 12-level hybrid marketing plan, auto reward program, and global leadership travel.',
+        'Built for private individuals (no company registration required): certified eco-products from 6 countries for home & family, 12-level marketing plan, auto bonus, and global travel.',
       primaryBtn: 'Partner Registration',
       secondaryBtn: 'Product Catalog',
       statFounded: 'R&D roots since 1998',
@@ -1952,11 +2012,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       ingredientsLabel: 'Ingredients & Active Components',
       usageLabel: 'How to Use',
       unitLabel: 'Size / Unit',
-      bagTitle: 'Product Inquiry Bag',
+      bagTitle: 'Personal Order Bag',
       bagEmpty:
-        'Add products from the catalog to calculate PV and submit an order inquiry via a service center.',
-      bagTotal: 'Total Estimate',
-      bagSendOrder: 'Send Inquiry via WhatsApp',
+        'Add products from the catalog to calculate your total, PV points, and place a personal order with pickup or delivery.',
+      bagTotal: 'Order Total',
+      bagSendOrder: 'Order via WhatsApp',
+      bagIndividualNote: 'For private individuals · no business entity required',
+      bagCustomerName: 'Full Name',
+      bagCustomerPhone: 'Phone / WhatsApp',
+      bagPickup: 'Center Pickup',
+      bagDelivery: 'Home Delivery',
+      bagDeliveryAddress: 'City & delivery address',
       close: 'Close',
     },
     travel: {
@@ -2024,13 +2090,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       hoursLabel: 'Working Hours',
     },
     register: {
-      title: 'GreenLeaf Partner Registration',
+      individualKicker: 'For Private Individuals · No Company Required',
+      title: 'Private Individual Registration — GreenLeaf-Naarkan',
       subtitle:
-        'Submit your application to receive a personal partner ID, F2C2C pricing access, academy training, and mentor support.',
-      benefitsTitle: 'F2C2C Partner Benefits',
-      benefit1: '01. Personal international GreenLeaf Partner ID',
-      benefit2: '02. Factory-direct partner pricing from Suzhou',
-      benefit3: '03. Access to 12-level compensation and Auto Bonus',
+        'Get a personal ID without registering a company: order certified eco-products for your family or grow personal income with step-by-step mentor support.',
+      roleLabel: 'Participation Format',
+      roleBuyer: 'Personal Buyer (for myself & family)',
+      rolePartner: 'F2C2C Partner (personal income)',
+      benefitsTitle: 'Benefits for Private Individuals',
+      benefit1: '01. Personal international ID with zero company paperwork',
+      benefit2: '02. Factory-direct pricing from Suzhou for personal & family orders',
+      benefit3: '03. Access to 12-level bonuses, voucher rewards, and Auto Bonus',
       benefit4:
         '04. Academy training in Russian, Kyrgyz, Turkish, Uzbek, Kazakh, and English',
       defaultCountry: 'Kyrgyzstan',
@@ -2114,7 +2184,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       brandOptCabevin: 'Cabevin (France)',
     },
     chatbot: {
-      title: 'GreenLeaf Advisor',
+      title: 'GreenLeaf-Naarkan Advisor',
       subtitle: 'Products · Marketing · Partnership',
       openLabel: 'Online Assistant',
       closeLabel: 'Close chat',
@@ -2123,7 +2193,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       send: 'Send',
       sending: 'Drafting reply...',
       greeting:
-        'Hello! I am the GreenLeaf portal advisor. I can help you explore our eco-product catalog, the $400 starter package & $1,500 voucher, the 12-level marketing plan, Auto Bonus, and service centers.',
+        'Hello! I am the GreenLeaf-Naarkan portal advisor. I can help you explore our eco-product catalog, the $400 starter package & $1,500 voucher, the 12-level marketing plan, Auto Bonus, and service centers.',
       quickQuestions: [
         'How do the $400 starter package and $1,500 voucher work?',
         'Which 6 countries and brands are featured in the catalog?',
@@ -2132,12 +2202,12 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
       errorGeneric: 'Could not reach the assistant service. Please try again.',
     },
     footer: {
-      rights: 'GreenLeaf International Information & Partnership Portal.',
+      rights: 'GreenLeaf-Naarkan International Information & Partnership Portal.',
       authorLabel: 'Project Author',
       manageSite: 'Edit Site Content',
       verifiedNote:
         'Based on verified corporate information of Suzhou Greenleaf Daily Commodity Co., Ltd.',
-      copyrightSuffix: 'GreenLeaf International Portal',
+      copyrightSuffix: 'GreenLeaf-Naarkan International Portal',
     },
   },
 };

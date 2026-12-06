@@ -219,7 +219,7 @@ const CMS_TRANSLATIONS: Record<NonRuLang, LocalizedCmsBundle> = {
         'Промоушен мөөнөтүндө Менеджер, Директор же андан жогорку квалификацияга жетүү жана ырастоо.',
         'Бинардык түзүмдүн кичи жана чоң бутактарында үзгүлтүксүз туруктуу топтолуучу товар жүгүртүү.',
         'Жеке активдүүлүктү (PV) үзгүлтүксүз аткаруу жана GreenLeaf өнөктөшүнүн этикалык кодексин сактоо.',
-        'Жашаган өлкөнүн мыйзамдарына ылайык ишкердик статусту (ЖИ / өзүн-өзү иш менен камсыздоо) расмий каттоо.',
+        'Жеке жактар (физикалык жактар) үчүн жеткиликтүү (ИП же юридикалык жак ачпастан, өнөктөштүн жеке ID номери жана өздүк документи боюнча катталуу).',
       ],
       autoBonusRewards: [
         {
@@ -752,7 +752,7 @@ const CMS_TRANSLATIONS: Record<NonRuLang, LocalizedCmsBundle> = {
         'Promosyon döneminde Yönetici (Manager), Direktör veya üstü kariyere ulaşmak ve korumak.',
         'İkili organizasyonun kısa ve uzun kollarında kesintisiz birikimli ciro artışı.',
         'Düzenli kişisel PV aktifliği ve GreenLeaf iş ortağı etik kurallarına uyum.',
-        'İkamet edilen ülkenin mevzuatına uygun resmi ticari/serbest meslek kaydı.',
+        'Gerçek kişiler (bireysel katılımcılar) için uygundur (şirket kurma zorunluluğu olmadan kişisel iş ortağı ID ve kimlik ile katılım).',
       ],
       autoBonusRewards: [
         {
@@ -1285,7 +1285,7 @@ const CMS_TRANSLATIONS: Record<NonRuLang, LocalizedCmsBundle> = {
         'Promoushn davrida Menejer, Direktor yoki undan yuqori kvalifikatsiyaga erishish va tasdiqlash.',
         'Binar tuzilmaning kichik va katta tarmoqlarida uzilishsiz barqaror jamgʻariluvchi tovar aylanmasi.',
         'Shaxsiy faollikni (PV) muntazam bajarish va GreenLeaf hamkori etika kodeksiga rioya qilish.',
-        'Yashash mamlakati qonunchiligiga muvofiq tadbirkorlik maqomini (YaTT / oʻzini oʻzi band qilish) rasmiy roʻyxatdan oʻtkazish.',
+        "Jismoniy shaxslar uchun ochiq (YTT yoki yuridik shaxs ochmasdan, shaxsiy hamkor ID raqami va shaxsni tasdiqlovchi hujjat orqali ro'yxatdan o'tish).",
       ],
       autoBonusRewards: [
         {
@@ -1818,7 +1818,7 @@ const CMS_TRANSLATIONS: Record<NonRuLang, LocalizedCmsBundle> = {
         'Промоушен кезеңінде Менеджер, Директор немесе одан жоғары біліктілікке жету және растау.',
         'Бинарлық құрылымның кіші және үлкен тармақтарында үзіліссіз тұрақты жинақтаушы тауар айналымы.',
         'Жеке белсенділікті (PV) тұрақты орындау және GreenLeaf серіктесінің этикалық кодексін сақтау.',
-        'Тұрғылықты елдің заңнамасына сәйкес кәсіпкерлік мәртебесін (ЖК / өзін-өзі жұмыспен қамту) ресми тіркеу.',
+        'Жеке тұлғалар (физикалық тұлғалар) үшін қолжетімді (ЖК немесе заңды тұлға ашпай-ақ, серіктестің жеке ID нөмірі мен жеке куәлігі бойынша тіркелу).',
       ],
       autoBonusRewards: [
         {
@@ -2351,7 +2351,7 @@ const CMS_TRANSLATIONS: Record<NonRuLang, LocalizedCmsBundle> = {
         'Achieving and holding Manager, Director, or higher qualification during the promotion window.',
         'Consistent cumulative turnover across both the minor and major binary branches without gaps.',
         'Regular personal PV activity and adherence to the GreenLeaf Partner Code of Ethics.',
-        'Official business or self-employed registration in compliance with local regulations.',
+        'Open to private individuals (participate with a personal Partner ID and government ID without needing to register a company or business entity).',
       ],
       autoBonusRewards: [
         {

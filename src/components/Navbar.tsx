@@ -47,14 +47,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#11221B]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Single-element brand wordmark */}
           <button
             type="button"
             onClick={() => handleNav('home')}
-            className="text-2xl font-editorial font-semibold tracking-tight text-[#0F4C3A] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F4C3A]"
+            className="text-xl sm:text-2xl font-editorial font-semibold tracking-tight text-[#0F4C3A] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F4C3A]"
           >
-            GreenLeaf
+            GreenLeaf-Naarkan
           </button>
 
           {/* Zone 2: 5 concise single-line navigation links */}
